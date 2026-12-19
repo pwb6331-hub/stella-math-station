@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STELLA的數學站</title>
+<meta name="claude:search" content="國中七年級上學期數學的學習網站，分成航海家數學補習班區和介壽國中少宇數學區。有 STELLA 的行事曆與段考倒數；每區有作業連結、題目解析、重要考題、影片解析、考試卷、錯題區和數學思理區；學生可以一步一步看解題、做選擇題自我檢測、記錄自己的錯題與訂正。馬祖地景與戰地風格（閩東石頭屋聚落、燈塔、碉堡、坑道、軌條砦、藍眼淚、「枕戈待旦」標語牆），第三次段考倒數以紅色固定在右上角，含 3-1 代數式化簡練習題（12/02、12/04、12/09 作業，可下載離線版）與 3-2 方程式白板講解影片連結（皆可下載離線版；課本範例 5～12、課本練習 1～5、範例 11～14、p196～197 練習、p199～201 實力練功坊、p204 經典試題），以及 3-3 應用問題白板講解（解題五步驟、無解檢驗、課本範例 1～13，可下載離線版），像一本線上數學筆記或班級學習入口網站。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1226);--ink:light-dark(#141a33,#e9ecf8);--mut:light-dark(#566080,#a3abc9);--line:light-dark(#d6deF2,#2a335c);--grid:light-dark(#eef2fb,#121935);--card:light-dark(#fff,#151c3b);--soft:light-dark(#f2f5fd,#1b2348);--hi:#ffd23f;--red:light-dark(#d62839,#ff7682);--z:light-dark(#1a3fd1,#8ea6ff);--band:light-dark(#1a3fd1,#1a2768)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body[data-z=sy]{--z:light-dark(#0d6b60,#57d6c2);--band:light-dark(#0d6b60,#0b3d37)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Space Grotesk","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+body,button,input,select,textarea{font-family:"Noto Sans TC",system-ui,sans-serif}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--band);color:#fff;transition:background .3s}
+.hero{display:grid;gap:20px;padding:28px 0 26px;align-items:center}
+@media(min-width:820px){.hero{grid-template-columns:1.1fr .9fr}}
+h1{font:900 clamp(34px,6vw,52px)/1.05 "Space Grotesk","Noto Sans TC",sans-serif;margin:0 0 8px}
+.sub{margin:0 0 18px;opacity:.9;max-width:34em}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.zc{min-height:76px;text-align:start;padding:12px 16px;border-radius:14px;border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff;font:inherit;cursor:pointer}
+.zc b{display:block;font-size:18px;line-height:1.3}.zc span{font-size:14px;opacity:.85}
+.zc[aria-pressed=true]{background:#fff;color:#141a33;border-color:#fff}
+.zc[aria-pressed=true] span{opacity:.7}
+.nl{width:100%;height:auto;display:block}
+.nl text{fill:#fff;font:600 15px "Space Grotesk",sans-serif}
+nav.tabs{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+@media(min-width:900px){nav.tabs{position:sticky;top:0}}
+.tabrow{display:flex;gap:6px;padding:10px 0}
+.tab{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 16px "Noto Sans TC",sans-serif;cursor:pointer}
+.tab[aria-current=page]{background:var(--z);border-color:var(--z);color:var(--bg);font-weight:700}
+main{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;min-height:70vh;padding:26px 0 60px}
+h2{font:900 clamp(26px,4vw,36px)/1.15 "Noto Sans TC",sans-serif;margin:0 0 6px}
+h3{font-size:19px;margin:0 0 8px;line-height:1.35}
+.lead{color:var(--mut);margin:0 0 20px;max-width:44em}
+.zlabel{display:inline-block;font-size:14px;font-weight:700;color:var(--z);margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.chap{margin:26px 0 10px;font-size:18px;font-weight:900}
+.chap span{background:linear-gradient(transparent 55%,color-mix(in srgb,var(--hi) 70%,transparent) 55%)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+.row .t{flex:1 1 220px}.row .t small{display:block;color:var(--mut);font-size:14px}
+.u{font:700 15px "Space Grotesk",sans-serif;color:var(--z);margin-inline-end:6px}
+.todo{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1.5px dashed var(--line);border-radius:999px;color:var(--mut);font-size:14px}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--z);color:var(--bg);font-weight:700;text-decoration:none}
+.note{font-size:14px;color:var(--mut);margin:14px 0 0}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--z);background:transparent;color:var(--z);font:700 16px "Noto Sans TC",sans-serif;cursor:pointer}
+.btn.pri{background:var(--z);color:var(--bg)}
+.btn.sm{min-height:40px;padding:0 12px;font-size:15px}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px "Noto Sans TC",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--z);color:var(--z);font-weight:700}
+.q{font-size:17px;margin:0 0 12px}
+ol.steps{margin:0 0 12px;padding-inline-start:1.4em}
+ol.steps li{margin:6px 0;display:none}ol.steps li.on{display:list-item}
+.ans{display:none;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--hi) 30%,transparent);font-weight:700;margin-bottom:12px}.ans.on{display:block}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.86em;line-height:1.15;margin:0 .12em}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
+sup{font-size:.72em}
+.chs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-bottom:10px}
+.ch{min-height:48px;text-align:start;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:16px "Noto Sans TC",sans-serif;cursor:pointer}
+.ch.right{border-color:var(--z);background:color-mix(in srgb,var(--z) 12%,transparent);font-weight:700}
+.ch.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,transparent)}
+.fb{display:none;font-size:15px}.fb.on{display:block}
+.fb b.ok{color:var(--z)}.fb b.no{color:var(--red)}
+.score{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:0 0 18px;padding:14px 18px;background:var(--band);color:#fff;border-radius:14px}
+.score .big{font:700 34px/1 "Space Grotesk",sans-serif}
+.bar{flex:1 1 160px;height:12px;background:rgba(255,255,255,.25);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--hi);transition:width .3s}
+.vid{aspect-ratio:16/9;border-radius:10px;background:var(--soft);border:1.5px dashed var(--line);display:grid;place-items:center;margin-bottom:10px;color:var(--mut)}
+.vid svg{width:44px;height:44px}
+.strat{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px;counter-reset:s}
+.strat li{list-style:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;counter-increment:s}
+.strat li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--z);color:var(--bg);font:700 17px "Space Grotesk",sans-serif;margin-bottom:8px}
+.strat b{display:block;margin-bottom:2px}
+.traps{display:grid;gap:8px;margin:0;padding:0}
+.traps li{list-style:none;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.traps li b{color:var(--red)}
+.hint{display:none;margin:8px 0;padding:8px 12px;border-inline-start:3px solid var(--z);background:var(--soft);border-radius:0 8px 8px 0}.hint.on{display:block}
+form.wf{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+form.wf .full{grid-column:1/-1}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:4px}
+input,select,textarea{width:100%;min-height:44px;font-size:16px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+.store{font-size:14px;color:var(--mut);margin:10px 0 0}
+.wl{display:grid;gap:12px;margin-top:14px}
+.wi{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.stamp{width:52px;height:52px;border-radius:50%;border:2.5px solid var(--red);color:var(--red);display:grid;place-items:center;font-weight:900;font-size:15px;line-height:1.1;text-align:center;transform:rotate(-8deg)}
+.wi.done .stamp{border-color:var(--z);color:var(--z);font-size:12px}
+.wi .meta{font-size:14px;color:var(--mut)}
+.wi p{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.wi .k{font-size:13px;font-weight:700;color:var(--mut);margin-inline-end:6px}
+.wi .acts{grid-column:1/-1;margin-top:6px}
+.empty{padding:22px;text-align:center;color:var(--mut);border:1.5px dashed var(--line);border-radius:14px;background:var(--card)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:12px;display:flex;align-items:center;gap:10px;z-index:20}
+.toast[hidden]{display:none}
+.toast button{min-height:40px;border:0;border-radius:8px;background:var(--hi);color:#141a33;font:700 15px "Noto Sans TC",sans-serif;padding:0 12px;cursor:pointer}
+.logs{display:grid;gap:10px}
+.lgc{padding:0}.lgc summary{cursor:pointer;padding:14px 18px;min-height:44px;list-style-position:inside}
+.lgc summary b{font:700 17px "Space Grotesk","Noto Sans TC",sans-serif;margin-inline-end:6px;color:var(--z)}
+.new{display:inline-block;margin-inline-start:8px;padding:0 8px;border-radius:6px;background:var(--hi);color:#141a33;font-size:13px;font-weight:700}
+.lgb{display:grid;gap:4px 24px;padding:0 18px 16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.lgb h3{font-size:15px;margin:6px 0 2px;color:var(--mut)}
+ol.lg{margin:0;padding-inline-start:1.3em}ol.lg li{margin:3px 0}
+a.nextev{display:block;margin-top:12px;padding:10px 16px;border-radius:14px;background:var(--hi);color:#141a33;text-decoration:none;min-height:44px}
+a.nextev small{display:block;font-size:13px;opacity:.8}a.nextev b{font-size:17px}
+.wkh,.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wkh div{text-align:center;font-weight:700;color:var(--mut);font-size:14px}
+.wkt{margin:14px 0 6px;font-weight:700;font-size:15px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;min-height:104px;font-size:14px;line-height:1.4}
+.day.empty{background:transparent}.day .dt{font-weight:700;margin-bottom:4px}
+.day.today{outline:3px solid var(--hi);outline-offset:-1px}
+.ev{margin-top:4px;padding:4px 6px;border-radius:6px;background:var(--soft)}
+.ev.m{background:color-mix(in srgb,var(--z) 15%,transparent)}
+.ev.x{background:var(--red);color:#fff;font-weight:900}
+@media(max-width:760px){.wkh{display:none}.wk{grid-template-columns:minmax(0,1fr)}.day.empty{display:none}.day{min-height:0}.day .ev{display:inline-block;margin-inline-end:6px}}
+.cd{margin-top:12px;padding:12px 16px;border-radius:14px;border:2px solid #ffd23f;background:rgba(255,255,255,.08);color:#fff}
+.cd small{display:block;font-size:14px;opacity:.9}
+.cdn{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-top:4px}
+.cdn span{font:700 15px "Noto Sans TC",sans-serif}.cdn b{font:700 clamp(28px,5vw,38px)/1 "Space Grotesk",sans-serif;color:#ffd23f;margin-inline-end:3px;font-variant-numeric:tabular-nums}
+footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--mut);font-size:14px}
+[hidden]{display:none!important}
+button.go{border:0;cursor:pointer;font:700 16px "Noto Sans TC",sans-serif}
+.vsec{margin:26px 0 10px;font-size:20px;outline:none}
+/* ===== 馬祖地景與戰地風格 ===== */
+:root{--bg:light-dark(#fbfaf6,#0b1220);--grid:light-dark(#eceee8,#111b2d);--z:light-dark(#0b5394,#7cc4ff);--band:light-dark(#0c2f52,#0e2240);--sky1:light-dark(#143a66,#030918);--sky2:light-dark(#2a5f8c,#0a1f3e);--sky3:light-dark(#d99a66,#1d3858);--far:light-dark(#2a5074,#132d49)}
+body[data-z=sy]{--z:light-dark(#4b5d23,#b9cf7c);--band:light-dark(#3a4a24,#1f2a14);--sky1:light-dark(#2c3a20,#070b05);--sky2:light-dark(#4d6844,#16241a);--sky3:light-dark(#d59a62,#283a2a);--far:light-dark(#3c5640,#1b2c1e)}
+header{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--sky1),var(--sky2) 58%,var(--sky3))}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;z-index:2;background:radial-gradient(20px 6px at 12% 35%,#3f4a25 96%,transparent),radial-gradient(26px 5px at 46% 72%,#2b2f1c 96%,transparent),radial-gradient(16px 6px at 78% 30%,#8a7a4a 96%,transparent),#6b7440;background-size:96px 10px}
+header .hero{position:relative;z-index:1;padding-inline:20px;padding-bottom:210px}
+.scene{position:absolute;left:0;right:0;bottom:0;width:100%;height:270px;z-index:0;pointer-events:none}
+.scene .far{fill:var(--far)}
+.scene .tears circle{animation:tw 3.6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:1}}
+.scene .beam{transform-box:view-box;transform-origin:905px 28px;animation:sweep 7s linear infinite}
+@keyframes sweep{0%{transform:scaleX(1)}50%{transform:scaleX(-1)}100%{transform:scaleX(1)}}
+.scene .lamp{animation:tw 3.5s ease-in-out infinite}
+.scene .wv{animation:wv 6s linear infinite}
+@keyframes wv{to{transform:translateX(40px)}}
+.scene .boat{animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(2px)}}
+.zc{background:rgba(3,10,26,.35);backdrop-filter:blur(2px)}
+.nl{filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+footer{position:relative;border-top:0}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:radial-gradient(20px 6px at 12% 35%,#3f4a25 96%,transparent),radial-gradient(26px 5px at 46% 72%,#2b2f1c 96%,transparent),radial-gradient(16px 6px at 78% 30%,#8a7a4a 96%,transparent),#6b7440;background-size:96px 8px}
+/* 段考倒數：紅色，固定右上角 */
+.cd{position:fixed;top:6px;right:10px;z-index:30;margin:0;padding:5px 14px 6px;border-radius:14px;border:2px solid #ff6b7d;background:#c8102e;color:#fff;box-shadow:0 6px 18px rgba(80,0,12,.35);animation:cdp 2s ease-in-out infinite}
+.cd small{display:flex;align-items:center;gap:7px;line-height:1.3;font-size:12px;font-weight:700;letter-spacing:.04em;opacity:1}
+.cd small::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#fff;animation:blk 1s steps(2,jump-none) infinite}
+.cdn{gap:2px 10px;margin-top:2px;perspective:300px}
+.cdn span{font:700 13px "Noto Sans TC",sans-serif}
+.cdn b{display:inline-block;font:700 23px/1 "Space Grotesk",sans-serif;color:#fff;margin-inline-end:2px;font-variant-numeric:tabular-nums}
+.cdn .chg b{animation:flip .45s ease-out}
+.cd.done .cdn span{font-size:16px}
+@keyframes flip{0%{transform:rotateX(90deg);opacity:.2}100%{transform:none;opacity:1}}
+@keyframes cdp{0%,100%{box-shadow:0 0 0 0 rgba(200,16,46,.6),0 6px 18px rgba(80,0,12,.3)}60%{box-shadow:0 0 0 10px rgba(200,16,46,0),0 6px 18px rgba(80,0,12,.3)}}
+@keyframes blk{50%{opacity:.15}}
+@media(min-width:900px){.tabrow{padding-inline-end:250px}}
+@media(max-width:819px){header .hero{padding-top:62px;padding-bottom:150px}.scene{height:190px}}
+@media(max-width:600px){.cd{top:8px;right:8px;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px}.cd small{font-size:12px}.cd small .cdl{display:none}.cdn{margin:0;gap:0 6px;flex-wrap:nowrap}.cdn span{font-size:11px}.cdn b{font-size:19px;margin-inline-end:1px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-z="hx">
+<div class="cd" id="cd" role="timer" aria-live="off"><small><span>第三次段考</span><span class="cdl">倒數・1/14（四）</span></small><div class="cdn" id="cdn"></div></div>
+<header>
+<svg class="scene" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+<defs>
+<pattern id="gr" width="28" height="14" patternUnits="userSpaceOnUse"><rect width="28" height="14" fill="#9e8f75"/><rect x="1" y="1" width="12" height="5.5" rx="1" fill="#c4b595"/><rect x="14" y="1" width="13" height="5.5" rx="1" fill="#b3a385"/><rect x="1" y="7.5" width="7" height="5.5" rx="1" fill="#a6977b"/><rect x="9" y="7.5" width="12" height="5.5" rx="1" fill="#bdaf91"/><rect x="22" y="7.5" width="5" height="5.5" rx="1" fill="#ad9e81"/></pattern>
+<pattern id="cm" width="60" height="40" patternUnits="userSpaceOnUse"><rect width="60" height="40" fill="#6b7440"/><path d="M0 8q10-8 22 0t18 6 20-4v10q-12 6-22 0t-22 2-16-4z" fill="#3f4a25"/><path d="M8 26q8-6 16 0t14 4 12-2 10 2v10H0v-8q4-6 8-6z" fill="#8a7a4a"/><circle cx="44" cy="22" r="5" fill="#2b2f1c"/></pattern>
+<linearGradient id="bmR" x1="0" x2="1"><stop offset="0" stop-color="#fff4b8" stop-opacity=".7"/><stop offset="1" stop-color="#fff4b8" stop-opacity="0"/></linearGradient>
+<linearGradient id="bmL" x1="1" x2="0"><stop offset="0" stop-color="#fff4b8" stop-opacity=".7"/><stop offset="1" stop-color="#fff4b8" stop-opacity="0"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e3b5e"/><stop offset="1" stop-color="#05172a"/></linearGradient>
+<filter id="gl" x="-3" y="-3" width="7" height="7"><feGaussianBlur stdDeviation="2"/></filter>
+</defs>
+<g class="beam"><path d="M905 28L1240 4V52Z" fill="url(#bmR)"/><path d="M905 28L570 4V52Z" fill="url(#bmL)"/></g>
+<path class="far" d="M0 206Q60 182 120 196T260 188Q330 170 400 192L440 200Q600 176 700 196Q900 170 1050 190Q1150 178 1240 194Q1340 172 1440 190V216H0Z"/>
+<rect y="212" width="1440" height="48" fill="url(#sea)"/>
+<g class="wv" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.5"><path d="M-40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0" transform="translate(0 226)"/><path d="M-40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0" transform="translate(0 238)"/><path d="M-40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0 q20 -3 40 0" transform="translate(0 250)"/></g>
+<path d="M0 222V192Q30 178 60 186L95 172Q130 166 150 180L200 174Q260 160 330 176L380 192Q410 202 432 222Z" fill="#59606a"/>
+<path d="M95 172L122 204L60 186ZM330 176L352 214L380 192ZM150 180L176 210L200 174Z" fill="#788089"/>
+<g><rect x="196" y="129" width="132" height="8" rx="3" fill="#4d5530"/><path d="M202 178V146Q202 133 222 133H302Q322 133 322 146V178Z" fill="url(#cm)" stroke="#2b2f1c" stroke-width="2"/><rect x="230" y="146" width="64" height="9" rx="3" fill="#0d0f0a"/></g>
+<path d="M330 246L346 206" stroke="#3d3027" stroke-width="4" stroke-linecap="round"/><path d="M333 226h14" stroke="#3d3027" stroke-width="3"/><path d="M352 246L368 206" stroke="#3d3027" stroke-width="4" stroke-linecap="round"/><path d="M355 226h14" stroke="#3d3027" stroke-width="3"/><path d="M374 246L390 206" stroke="#3d3027" stroke-width="4" stroke-linecap="round"/><path d="M377 226h14" stroke="#3d3027" stroke-width="3"/><path d="M396 246L412 206" stroke="#3d3027" stroke-width="4" stroke-linecap="round"/><path d="M399 226h14" stroke="#3d3027" stroke-width="3"/><path d="M418 246L434 206" stroke="#3d3027" stroke-width="4" stroke-linecap="round"/><path d="M421 226h14" stroke="#3d3027" stroke-width="3"/><path d="M440 246L456 206" stroke="#3d3027" stroke-width="4" stroke-linecap="round"/><path d="M443 226h14" stroke="#3d3027" stroke-width="3"/><path d="M462 246L478 206" stroke="#3d3027" stroke-width="4" stroke-linecap="round"/><path d="M465 226h14" stroke="#3d3027" stroke-width="3"/>
+<path d="M428 222Q470 202 520 196L600 182Q680 160 760 150L800 148V222Z" fill="#6c6758"/>
+<ellipse cx="560" cy="206" rx="22" ry="7" fill="#3d5a3a"/><ellipse cx="748" cy="164" rx="18" ry="6" fill="#3d5a3a"/><ellipse cx="640" cy="196" rx="14" ry="5" fill="#46663f"/>
+<rect x="612" y="146" width="40" height="26" fill="url(#gr)" stroke="#6e624d" stroke-width="1.2"/><path d="M607 147L619 131H645L657 147Z" fill="#4a4a4a"/><path d="M619 131H645" stroke="#222" stroke-width="2"/><circle cx="627.1" cy="136.4" r="1.7" fill="#d8d1c0"/><circle cx="636.2" cy="135.7" r="1.7" fill="#d8d1c0"/><circle cx="633.0" cy="138.3" r="1.7" fill="#d8d1c0"/><circle cx="619.6" cy="139.6" r="1.7" fill="#d8d1c0"/><circle cx="619.0" cy="138.9" r="1.7" fill="#d8d1c0"/><rect class="win" x="628.5" y="153" width="7" height="7" fill="#ffd77a"/><rect x="686" y="136" width="40" height="24" fill="url(#gr)" stroke="#6e624d" stroke-width="1.2"/><path d="M681 137L693 121H719L731 137Z" fill="#7a3b2e"/><path d="M693 121H719" stroke="#222" stroke-width="2"/><circle cx="694.0" cy="125.8" r="1.7" fill="#d8d1c0"/><circle cx="703.9" cy="132.4" r="1.7" fill="#d8d1c0"/><circle cx="695.5" cy="127.0" r="1.7" fill="#d8d1c0"/><circle cx="709.6" cy="133.5" r="1.7" fill="#d8d1c0"/><circle cx="708.2" cy="128.6" r="1.7" fill="#d8d1c0"/><rect class="win" x="702.5" y="143" width="7" height="7" fill="#ffd77a"/><rect x="466" y="180" width="50" height="30" fill="url(#gr)" stroke="#6e624d" stroke-width="1.2"/><path d="M461 181L473 165H509L521 181Z" fill="#7a3b2e"/><path d="M473 165H509" stroke="#222" stroke-width="2"/><circle cx="509.1" cy="169.4" r="1.7" fill="#d8d1c0"/><circle cx="504.6" cy="171.6" r="1.7" fill="#d8d1c0"/><circle cx="477.5" cy="170.1" r="1.7" fill="#d8d1c0"/><circle cx="483.7" cy="176.3" r="1.7" fill="#d8d1c0"/><circle cx="478.9" cy="174.2" r="1.7" fill="#d8d1c0"/><rect class="win" x="474.0" y="187" width="7" height="7" fill="#ffd77a"/><rect class="win" x="501.0" y="187" width="7" height="7" fill="#ffd77a"/><rect x="526" y="166" width="56" height="36" fill="url(#gr)" stroke="#6e624d" stroke-width="1.2"/><path d="M521 167L533 151H575L587 167Z" fill="#454545"/><path d="M533 151H575" stroke="#222" stroke-width="2"/><circle cx="560.1" cy="158.4" r="1.7" fill="#d8d1c0"/><circle cx="556.1" cy="155.6" r="1.7" fill="#d8d1c0"/><circle cx="534.6" cy="156.9" r="1.7" fill="#d8d1c0"/><circle cx="561.9" cy="158.8" r="1.7" fill="#d8d1c0"/><circle cx="545.8" cy="160.3" r="1.7" fill="#d8d1c0"/><rect class="win" x="534.0" y="173" width="7" height="7" fill="#ffd77a"/><rect class="win" x="567.0" y="173" width="7" height="7" fill="#ffd77a"/><path d="M549.0 202v-10a5 5 0 0 1 10 0v10z" fill="#3a2c22"/><rect x="592" y="162" width="52" height="32" fill="url(#gr)" stroke="#6e624d" stroke-width="1.2"/><path d="M587 163L599 147H637L649 163Z" fill="#7a3b2e"/><path d="M599 147H637" stroke="#222" stroke-width="2"/><circle cx="616.1" cy="153.7" r="1.7" fill="#d8d1c0"/><circle cx="629.8" cy="157.3" r="1.7" fill="#d8d1c0"/><circle cx="607.8" cy="156.2" r="1.7" fill="#d8d1c0"/><circle cx="619.0" cy="158.9" r="1.7" fill="#d8d1c0"/><circle cx="627.2" cy="153.6" r="1.7" fill="#d8d1c0"/><rect class="win" x="600.0" y="169" width="7" height="7" fill="#ffd77a"/><rect class="win" x="629.0" y="169" width="7" height="7" fill="#ffd77a"/><path d="M613.0 194v-10a5 5 0 0 1 10 0v10z" fill="#3a2c22"/><rect x="652" y="144" width="58" height="40" fill="url(#gr)" stroke="#6e624d" stroke-width="1.2"/><path d="M647 145L659 129H703L715 145Z" fill="#454545"/><path d="M659 129H703" stroke="#222" stroke-width="2"/><circle cx="703.1" cy="134.1" r="1.7" fill="#d8d1c0"/><circle cx="677.2" cy="139.8" r="1.7" fill="#d8d1c0"/><circle cx="665.0" cy="137.4" r="1.7" fill="#d8d1c0"/><circle cx="659.8" cy="139.0" r="1.7" fill="#d8d1c0"/><circle cx="693.2" cy="138.2" r="1.7" fill="#d8d1c0"/><rect class="win" x="660.0" y="151" width="7" height="7" fill="#ffd77a"/><rect class="win" x="695.0" y="151" width="7" height="7" fill="#ffd77a"/><path d="M676.0 184v-10a5 5 0 0 1 10 0v10z" fill="#3a2c22"/><rect x="718" y="138" width="50" height="34" fill="url(#gr)" stroke="#6e624d" stroke-width="1.2"/><path d="M713 139L725 123H761L773 139Z" fill="#7a3b2e"/><path d="M725 123H761" stroke="#222" stroke-width="2"/><circle cx="757.3" cy="129.8" r="1.7" fill="#d8d1c0"/><circle cx="750.4" cy="132.3" r="1.7" fill="#d8d1c0"/><circle cx="746.0" cy="131.1" r="1.7" fill="#d8d1c0"/><circle cx="755.9" cy="135.5" r="1.7" fill="#d8d1c0"/><circle cx="742.0" cy="133.0" r="1.7" fill="#d8d1c0"/><rect class="win" x="726.0" y="145" width="7" height="7" fill="#ffd77a"/><rect class="win" x="753.0" y="145" width="7" height="7" fill="#ffd77a"/><path d="M738.0 172v-10a5 5 0 0 1 10 0v10z" fill="#3a2c22"/>
+<path d="M778 222L790 168Q800 120 830 104L850 96H962L986 110Q1010 150 1016 222Z" fill="#59606a"/>
+<path d="M830 104L846 150L790 168ZM986 110L972 180L1016 222Z" fill="#788089"/>
+<rect x="832" y="138" width="150" height="42" rx="2" fill="#f3f0e8" stroke="#c9c3b3"/>
+<text x="907" y="169" text-anchor="middle" fill="#c8102e" style="font:900 27px 'Noto Sans TC',sans-serif;letter-spacing:5px">枕戈待旦</text>
+<rect x="922" y="80" width="34" height="16" fill="#f4f3ee"/><path d="M919 81L939 72L959 81Z" fill="#8c3a2c"/>
+<path d="M893 96L897 40H913L917 96Z" fill="#fbfbf6" stroke="#c9c9bd"/>
+<rect x="890" y="36" width="30" height="4" fill="#2d2d2d"/><rect x="897" y="22" width="16" height="14" fill="#ffe08a"/>
+<path d="M895 22Q905 9 915 22Z" fill="#2d2d2d"/><circle class="lamp" cx="905" cy="29" r="9" fill="#fff2a8" filter="url(#gl)"/>
+<path d="M1018 222Q1030 160 1070 140L1120 128Q1180 126 1212 150Q1236 182 1242 222Z" fill="#525963"/>
+<path d="M1070 140L1094 176L1040 190ZM1180 128L1200 170L1212 150Z" fill="#6e767f"/>
+<path d="M1086 222V198Q1086 168 1120 168Q1154 168 1154 198V222Z" fill="#070b10"/>
+<path d="M1094 216h52M1100 210h40" stroke="#2c5f80" stroke-width="2"/>
+<rect x="1150" y="112" width="40" height="16" rx="5" fill="url(#cm)" stroke="#2b2f1c" stroke-width="1.5"/><rect x="1158" y="117" width="24" height="4" rx="2" fill="#0d0f0a"/>
+<path d="M1242 222Q1290 196 1340 204Q1400 196 1440 206V222Z" fill="#4f565f"/>
+<g class="boat"><path d="M1290 214H1342L1334 226H1298Z" fill="#c8102e"/><path d="M1300 214V202H1322V214Z" fill="#f3f0e8"/><path d="M1316 202V190" stroke="#f3f0e8" stroke-width="2"/></g>
+<g class="tears" fill="#5ff3ff" filter="url(#gl)"><circle cx="87" cy="245" r="2.2" style="animation-delay:-4.0s"/><circle cx="1184" cy="231" r="1.8" style="animation-delay:-2.7s"/><circle cx="32" cy="237" r="1.5" style="animation-delay:-0.5s"/><circle cx="85" cy="247" r="1.4" style="animation-delay:-1.0s"/><circle cx="563" cy="251" r="1.3" style="animation-delay:-1.8s"/><circle cx="791" cy="251" r="2.5" style="animation-delay:-3.5s"/><circle cx="401" cy="236" r="1.8" style="animation-delay:-3.5s"/><circle cx="1379" cy="227" r="1.5" style="animation-delay:-0.9s"/><circle cx="336" cy="238" r="2.1" style="animation-delay:-1.1s"/><circle cx="6" cy="236" r="1.8" style="animation-delay:-2.3s"/><circle cx="1372" cy="245" r="2.0" style="animation-delay:-2.5s"/><circle cx="974" cy="224" r="2.6" style="animation-delay:-3.1s"/><circle cx="1259" cy="248" r="1.8" style="animation-delay:-1.6s"/><circle cx="149" cy="243" r="1.3" style="animation-delay:-0.3s"/><circle cx="301" cy="227" r="1.7" style="animation-delay:-0.2s"/><circle cx="0" cy="227" r="1.4" style="animation-delay:-1.5s"/><circle cx="37" cy="251" r="2.2" style="animation-delay:-0.6s"/><circle cx="363" cy="233" r="1.8" style="animation-delay:-0.5s"/><circle cx="1222" cy="255" r="1.9" style="animation-delay:-1.9s"/><circle cx="124" cy="225" r="1.7" style="animation-delay:-1.1s"/><circle cx="1194" cy="227" r="1.2" style="animation-delay:-3.8s"/><circle cx="761" cy="227" r="2.1" style="animation-delay:-0.1s"/><circle cx="760" cy="254" r="2.6" style="animation-delay:-2.8s"/><circle cx="376" cy="234" r="1.5" style="animation-delay:-3.1s"/><circle cx="767" cy="248" r="1.7" style="animation-delay:-0.9s"/><circle cx="1169" cy="255" r="2.6" style="animation-delay:-3.2s"/><circle cx="1178" cy="246" r="1.6" style="animation-delay:-2.1s"/><circle cx="512" cy="223" r="1.2" style="animation-delay:-1.1s"/><circle cx="373" cy="245" r="2.7" style="animation-delay:-1.8s"/><circle cx="1349" cy="255" r="2.7" style="animation-delay:-1.5s"/><circle cx="317" cy="229" r="1.5" style="animation-delay:-0.8s"/><circle cx="899" cy="252" r="2.5" style="animation-delay:-1.9s"/><circle cx="940" cy="248" r="1.3" style="animation-delay:-2.6s"/><circle cx="1310" cy="248" r="2.4" style="animation-delay:-1.9s"/><circle cx="257" cy="248" r="1.7" style="animation-delay:-3.2s"/><circle cx="1399" cy="235" r="1.8" style="animation-delay:-3.8s"/><circle cx="1044" cy="228" r="1.4" style="animation-delay:-0.6s"/><circle cx="1303" cy="249" r="1.4" style="animation-delay:-3.3s"/><circle cx="1412" cy="244" r="1.8" style="animation-delay:-2.2s"/><circle cx="189" cy="222" r="2.8" style="animation-delay:-2.6s"/><circle cx="758" cy="253" r="1.9" style="animation-delay:-3.5s"/><circle cx="1190" cy="229" r="1.6" style="animation-delay:-1.2s"/><circle cx="346" cy="241" r="1.6" style="animation-delay:-1.7s"/><circle cx="189" cy="252" r="1.8" style="animation-delay:-1.8s"/><circle cx="840" cy="252" r="1.9" style="animation-delay:-3.7s"/><circle cx="722" cy="240" r="2.0" style="animation-delay:-0.1s"/><circle cx="634" cy="228" r="1.2" style="animation-delay:-3.2s"/><circle cx="248" cy="238" r="2.4" style="animation-delay:-2.2s"/><circle cx="469" cy="239" r="2.1" style="animation-delay:-3.1s"/><circle cx="153" cy="240" r="1.6" style="animation-delay:-1.1s"/><circle cx="1112" cy="239" r="2.1" style="animation-delay:-3.0s"/><circle cx="1314" cy="237" r="2.2" style="animation-delay:-2.0s"/><circle cx="738" cy="245" r="1.9" style="animation-delay:-2.1s"/><circle cx="688" cy="253" r="2.3" style="animation-delay:-3.5s"/><circle cx="1357" cy="231" r="2.1" style="animation-delay:-3.8s"/><circle cx="1210" cy="227" r="1.4" style="animation-delay:-1.8s"/><circle cx="104" cy="230" r="1.3" style="animation-delay:-2.7s"/><circle cx="1129" cy="252" r="1.4" style="animation-delay:-2.9s"/><circle cx="951" cy="227" r="2.6" style="animation-delay:-3.9s"/><circle cx="316" cy="253" r="1.8" style="animation-delay:-1.9s"/><circle cx="1425" cy="249" r="1.5" style="animation-delay:-1.7s"/><circle cx="742" cy="233" r="1.5" style="animation-delay:-1.3s"/><circle cx="1040" cy="223" r="2.1" style="animation-delay:-1.8s"/><circle cx="26" cy="233" r="2.2" style="animation-delay:-2.0s"/><circle cx="93" cy="255" r="2.5" style="animation-delay:-3.9s"/><circle cx="151" cy="231" r="1.3" style="animation-delay:-3.1s"/><circle cx="389" cy="226" r="1.9" style="animation-delay:-3.6s"/><circle cx="1179" cy="231" r="1.4" style="animation-delay:-3.7s"/><circle cx="822" cy="245" r="1.3" style="animation-delay:-0.2s"/><circle cx="991" cy="236" r="1.3" style="animation-delay:-3.8s"/><circle cx="914" cy="248" r="1.3" style="animation-delay:-3.4s"/><circle cx="96" cy="250" r="1.9" style="animation-delay:-1.4s"/><circle cx="796" cy="253" r="1.6" style="animation-delay:-0.5s"/><circle cx="759" cy="230" r="1.4" style="animation-delay:-0.6s"/><circle cx="73" cy="229" r="1.7" style="animation-delay:-1.2s"/><circle cx="1094" cy="232" r="2.0" style="animation-delay:-0.7s"/><circle cx="500" cy="223" r="1.6" style="animation-delay:-0.1s"/><circle cx="1056" cy="240" r="1.5" style="animation-delay:-1.9s"/><circle cx="1346" cy="226" r="2.5" style="animation-delay:-1.7s"/><circle cx="713" cy="250" r="1.8" style="animation-delay:-2.0s"/><circle cx="990" cy="254" r="1.7" style="animation-delay:-3.3s"/><circle cx="1018" cy="243" r="1.8" style="animation-delay:-1.4s"/><circle cx="78" cy="226" r="1.3" style="animation-delay:-3.0s"/><circle cx="368" cy="227" r="1.3" style="animation-delay:-3.4s"/><circle cx="1254" cy="244" r="1.7" style="animation-delay:-1.0s"/><circle cx="422" cy="237" r="1.5" style="animation-delay:-1.8s"/><circle cx="379" cy="254" r="2.8" style="animation-delay:-2.2s"/><circle cx="352" cy="254" r="1.7" style="animation-delay:-1.4s"/><circle cx="2" cy="235" r="2.0" style="animation-delay:-2.0s"/><circle cx="289" cy="239" r="1.2" style="animation-delay:-1.1s"/></g>
+</svg>
+ <div class="wrap hero">
+  <div>
+   <h1>STELLA的數學站</h1>
+   <p class="sub">國一上數學一站搞定：作業、解析、考題、影片、考卷、錯題和解題思考，先選你的區域。</p>
+   <div class="zones" id="zones">
+    <button class="zc" data-z="hx" aria-pressed="true"><b>航海家數學補習班區</b><span>補習班課程與練習</span></button>
+    <button class="zc" data-z="sy" aria-pressed="false"><b>介壽國中少宇數學區</b><span>學校課程與段考準備</span></button>
+   </div>
+   <a class="nextev" href="#cal" id="nextev"></a>
+  </div>
+  <svg class="nl" viewBox="0 0 460 170" role="img" aria-label="數線示意：−3 到 5 的距離是 8">
+   <path d="M85 60 Q245 -10 405 60" fill="none" stroke="#ffd23f" stroke-width="3" stroke-dasharray="7 6"/>
+   <text x="232" y="30" style="fill:#ffd23f;font-size:20px">8</text>
+   <line x1="15" y1="100" x2="445" y2="100" stroke="#fff" stroke-width="2.5"/>
+   <path d="M445 100l-12 -7v14z" fill="#fff"/><path d="M15 100l12 -7v14z" fill="#fff"/>
+   <g id="ticks"></g>
+   <circle cx="85" cy="100" r="9" fill="#ffd23f"/><circle cx="405" cy="100" r="9" fill="#ffd23f"/>
+  </svg>
+ </div>
+</header>
+<nav class="tabs"><div class="wrap scroll"><div class="tabrow" id="tabs"></div></div></nav>
+<main>
+ <div class="wrap">
+  <div id="view"></div>
+  <section id="wrongsec" hidden>
+   <span class="zlabel" id="wzone"></span>
+   <h2>錯題區</h2>
+   <p class="lead">把寫錯的題目記下來，寫出錯在哪裡、正確怎麼算。訂正好就按「已訂正」，考前回來複習還沒訂正的題目。</p>
+   <div class="card">
+    <h3>新增一題錯題</h3>
+    <form class="wf" id="wform">
+     <div><label for="wunit">單元</label><select id="wunit"></select></div>
+     <div><label for="wsrc">題目來源</label><select id="wsrc"><option>作業</option><option>小考</option><option>段考</option><option>補習班講義</option><option>其他</option></select></div>
+     <div class="full"><label for="wq">題目</label><textarea id="wq" required placeholder="例：(−12) + 7 − (−9) − 15"></textarea></div>
+     <div><label for="wmine">我原本的答案</label><input id="wmine" placeholder="例：−29"></div>
+     <div><label for="wright">正確答案</label><input id="wright" placeholder="例：−11"></div>
+     <div><label for="wwhy">錯誤原因</label><select id="wwhy"><option>計算粗心</option><option>正負號錯誤</option><option>觀念不清楚</option><option>看錯題目</option><option>不會列式</option><option>其他</option></select></div>
+     <div class="full"><label for="wnote">訂正筆記</label><textarea id="wnote" placeholder="例：減去負數要變成加正數，−(−9) ＝ +9"></textarea></div>
+     <div class="full acts"><button class="btn pri" type="submit">存入錯題本</button><button class="btn" type="reset">清空</button></div>
+    </form>
+    <p class="store" id="wstore">錯題先存在這台裝置的瀏覽器裡。</p>
+    <div class="acts" id="wmove" hidden style="margin-top:8px"><button class="btn sm" type="button" id="wmovebtn"></button></div>
+   </div>
+   <div class="chips" style="margin-top:22px" id="wfilt">
+    <button class="chip" data-f="all" aria-pressed="true">全部</button>
+    <button class="chip" data-f="todo" aria-pressed="false">還沒訂正</button>
+    <button class="chip" data-f="done" aria-pressed="false">已訂正</button>
+   </div>
+   <div><label for="wfu">只看單元</label><select id="wfu" style="max-width:340px"></select></div>
+   <div class="wl" id="wlist"></div>
+  </section>
+ </div>
+</main>
+<footer><div class="wrap">單元名稱依一般 108 課綱國一上教材排列，各版本章節名稱可能略有不同。題目解析與重要考題為自編示範題。標示「待填」的地方還沒放入連結。<br><a href="stella-math-all.zip" download style="color:inherit;font-weight:700">⬇ 全部下載（所有講解離線檔＋空白練習卷 PDF，zip 壓縮檔）</a></div></footer>
+<div class="toast" id="toast" hidden><span id="toastmsg"></span><button id="undo" type="button">復原</button></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const p=(b,e)=>`${b}<sup>${e}</sup>`;
+
+const CH=[['1','第 1 章　整數的運算'],['2','第 2 章　分數的運算'],['3','第 3 章　一元一次方程式']];
+const U=[['1-1','負數與數線'],['1-2','整數的加減'],['1-3','整數的乘除與四則運算'],['1-4','指數記法與科學記號'],['2-1','因數與倍數'],['2-2','最大公因數與最小公倍數'],['2-3','分數的四則運算'],['2-4','指數律'],['3-1','代數式的化簡'],['3-2','一元一次方程式'],['3-3','應用問題']];
+const uname=c=>(U.find(u=>u[0]===c)||['',''])[1];
+
+const Z={hx:{name:'航海家數學補習班區',hw:'補習班作業',ex:['第一次段考模擬卷','第二次段考模擬卷','期末考模擬卷','第 1 章單元測驗','第 2 章單元測驗','第 3 章單元測驗']},
+        sy:{name:'介壽國中少宇數學區',hw:'學校作業',ex:['第一次段考考古題','第二次段考考古題','期末考考古題','平時小考（一）','平時小考（二）','平時小考（三）']}};
+// 連結：之後把網址填進 url（需以 https:// 開頭），空字串會顯示「待填」
+const VURL='ex11-14/';
+// 3-2 白板講解影片（時長為正常速度約略值）；每組一個頁面，各題用 #錨點 連結
+const VG=[
+{sec:'3-1 代數式的化簡・白板講解影片',title:'12/02 作業：以文字符號列式、代數式的值',page:'3-1',url:'3-1-practice/',dl:{path:'offline/3-1-practice-offline.html',name:'3-1練習題白板講解-離線版.html'},lead:'式子的簡記、題意列式、代入求值、溫度換算，以及實力練功坊主題 1、2 選擇題（第 1～7、10～13 題），逐題配圖解動畫、語音旁白與字幕，小題分段。',items:[
+ ['jian2','式子的簡記(2)','哪些簡記正確','p170～171 練習','1:29'],
+ ['lie-1','題意列式(2) (1)','年齡和','p170～171 練習','0:26'],
+ ['lie-2','題意列式(2) (2)','面積求長','p170～171 練習','0:22'],
+ ['lie-3','題意列式(2) (3)','2 倍還矮 5 公分','p170～171 練習','0:39'],
+ ['lie-4','題意列式(2) (4)','平均分剩下幾顆','p170～171 練習','0:31'],
+ ['val-1','代數式的值 (1)','填表：代入求值','p170～171 練習','1:10'],
+ ['val-2-1','代數式的值 (2)①','代入有次方','p170～171 練習','0:38'],
+ ['val-2-2','代數式的值 (2)②','平方的變號陷阱','p170～171 練習','0:33'],
+ ['temp-1','溫度 (1)','把文字變成式子','p170～171 練習','0:36'],
+ ['temp-2','溫度 (2)','代入 0','p170～171 練習','0:23'],
+ ['temp-3','溫度 (3)','代入 100','p170～171 練習','0:32'],
+ ['q1','第 1 題','不可記為 −a/7','實力練功坊','0:45'],
+ ['q2','第 2 題','負帶分數拆開','實力練功坊','0:39'],
+ ['q3','第 3 題','三年前與五年後','實力練功坊','0:36'],
+ ['q4','第 4 題','比誰高','實力練功坊','0:34'],
+ ['q5','第 5 題','倍數多幾','實力練功坊','0:31'],
+ ['q6','第 6 題','八五折的原價','實力練功坊','0:46'],
+ ['q7','第 7 題','彈珠重新分','實力練功坊','0:44'],
+ ['q10','第 10 題','哪個值最大','實力練功坊','0:42'],
+ ['q11','第 11 題','表格找錯','實力練功坊','0:53'],
+ ['q12','第 12 題','找錢','實力練功坊','0:28'],
+ ['q13','第 13 題','非常小的 x','實力練功坊','0:52']
+ ].map(([id,lab,name,type,t])=>({id,lab,name,type,t}))},
+{title:'12/04 作業：一元一次式的運算',page:'3-1',url:'3-1-practice/',dl:{path:'offline/3-1-practice-offline.html',name:'3-1練習題白板講解-離線版.html'},lead:'p175～176 上課練習，與實力練功坊第 8、9、14～16、18、19、21～26 題，逐題配圖解動畫、語音旁白與字幕，小題分段。',items:[
+ ['ar0','四則運算(1)','找錯：提出公分母','p175～176 練習','1:37'],
+ ['ar2-1','四則運算(2) (1)','中括號與小括號','p175～176 練習','0:57'],
+ ['ar2-2','四則運算(2) (2)','先約分再相減','p175～176 練習','1:09'],
+ ['md2-1','乘除運算(2) (1)','帶分數相乘','p175～176 練習','0:48'],
+ ['md2-2','乘除運算(2) (2)','連除與除以 3x','p175～176 練習','1:01'],
+ ['md2-3','乘除運算(2) (3)','帶分數相除','p175～176 練習','0:59'],
+ ['q8-1','第 8 題 (1)','比誰小幾歲','實力練功坊','0:39'],
+ ['q8-2','第 8 題 (2)','面積求長','實力練功坊','0:31'],
+ ['q8-3','第 8 題 (3)','年齡和','實力練功坊','0:30'],
+ ['q8-4','第 8 題 (4)','幾倍少幾','實力練功坊','0:40'],
+ ['q9-1','第 9 題 (1)','加 1 之後相等','實力練功坊','0:42'],
+ ['q9-2','第 9 題 (2)','減 2 之後相等','實力練功坊','0:22'],
+ ['q9-3','第 9 題 (3)','變成四分之一倍','實力練功坊','0:47'],
+ ['q14','第 14 題','哪一個化簡正確','實力練功坊','1:12'],
+ ['q15','第 15 題','次方與同類項','實力練功坊','1:06'],
+ ['q16','第 16 題','繩子圍正方形與三角形','實力練功坊','1:00'],
+ ['q18','第 18 題','命中率與得分','實力練功坊','1:15'],
+ ['q19','第 19 題','女生比男生多幾人','實力練功坊','0:54'],
+ ['q21','第 21 題','年齡：先找今年','實力練功坊','0:52'],
+ ['q22','第 22 題','早餐店優惠','實力練功坊','1:07'],
+ ['q23-1','第 23 題 (1)','係數是分數的同類項','實力練功坊','0:42'],
+ ['q23-2','第 23 題 (2)','x 的係數是 1','實力練功坊','0:39'],
+ ['q23-3','第 23 題 (3)','減一個括號','實力練功坊','0:35'],
+ ['q23-4','第 23 題 (4)','負數乘進括號','實力練功坊','0:39'],
+ ['q23-5','第 23 題 (5)','兩個括號相減','實力練功坊','0:35'],
+ ['q23-6','第 23 題 (6)','分數乘進括號','實力練功坊','0:44'],
+ ['q24-1','第 24 題 (1)','成本加六成','實力練功坊','0:39'],
+ ['q24-2','第 24 題 (2)','打七折賺多少','實力練功坊','0:41'],
+ ['q24-3','第 24 題 (3)','打五折是賺是賠','實力練功坊','0:40'],
+ ['q25-1','第 25 題 (1)','給 30 元後一樣多','實力練功坊','0:39'],
+ ['q25-2','第 25 題 (2)','反過來求小安','實力練功坊','0:25'],
+ ['q26','第 26 題','撲滿裡的硬幣','實力練功坊','1:13']
+ ].map(([id,lab,name,type,t])=>({id,lab,name,type,t}))},
+{title:'12/09 作業：化簡進階題與應用題',page:'3-1',url:'3-1-practice/',dl:{path:'offline/3-1-practice-offline.html',name:'3-1練習題白板講解-離線版.html'},lead:'p177～179 上課練習與類題（四則運算、乘除、線段、面積、應用問題、數值表示法），與實力練功坊第 17、20 題、精熟提升區第 1 題。',items:[
+ ['ar-1','四則運算 (1)','分數型代數式相減','p177～179 練習','1:59'],
+ ['ar-2','四則運算 (2)','多層括號化簡','p177～179 練習','1:42'],
+ ['md','乘除運算 (3)','帶分數係數的意思','p177～179 練習','1:42'],
+ ['lei-1','類題 (1)','線段的倍數關係','p177～179 練習','1:10'],
+ ['lei-2','類題 (2)','倍數再乘倍數','p177～179 練習','1:03'],
+ ['area-1','面積問題 (1)','切成兩個三角形','p177～179 練習','1:43'],
+ ['area-2','面積問題 (2)','代入求值','p177～179 練習','1:21'],
+ ['app1-1','應用問題(1) 第(1)題','倍數鏈：往前乘','p177～179 練習','1:22'],
+ ['app1-2','應用問題(1) 第(2)題','倍數鏈：往回除','p177～179 練習','1:35'],
+ ['app2-1','應用問題(2) 第(1)題','已知女生求男生','p177～179 練習','1:00'],
+ ['app2-2','應用問題(2) 第(2)題','男生比女生多幾人','p177～179 練習','1:07'],
+ ['app3-1','應用問題(3) 第(1)題','總分÷平均＝人數','p177～179 練習','0:37'],
+ ['app3-2','應用問題(3) 第(2)題','合併後的平均','p177～179 練習','1:29'],
+ ['dig-1','數值表示法 (1)','二位數怎麼寫','p177～179 練習','1:07'],
+ ['dig-2','數值表示法 (2)','對調十位與個位','p177～179 練習','1:09'],
+ ['dig-3','數值表示法 (3)','原數減新數','p177～179 練習','1:01'],
+ ['q17','第 17 題','找出化簡的錯誤步驟','實力練功坊','1:08'],
+ ['q20','第 20 題','直角圖形的周長','實力練功坊','1:23'],
+ ['jj1','精熟提升區 第 1 題','奇數與偶數','實力練功坊','0:58']
+ ].map(([id,lab,name,type,t])=>({id,lab,name,type,t}))},
+{sec:'3-2 一元一次方程式・白板講解影片',title:'課本範例 5～12',page:'3-2',url:'3-2-ex5-12/',dl:{path:'offline/3-2-ex5-12-offline.html',name:'3-2範例5-12_白板講解.html'},lead:'天平、解方程式、去分母、小數分母、多重括號，逐題配圖解動畫、語音旁白與字幕，範例 6、10 分小題。',items:[
+ ['ex5','範例 5','天平與等量公理','3:23'],['ex6-1','範例 6(1)','係數是整數','1:27'],['ex6-2','範例 6(2)','分數係數加常數','1:39'],['ex6-3','範例 6(3)','兩邊都有 x','1:29'],['ex6-4','範例 6(4)','兩邊都有括號','1:36'],['ex6-5','範例 6(5)','小數方程式','1:31'],
+ ['ex7','範例 7','分數方程式（去分母）','2:01'],['ex8','範例 8','已知解求未知數 a','1:57'],['ex9','範例 9','找出化簡的錯誤步驟','2:33'],['ex10-1','範例 10(1)','分母是小數（一）','2:08'],['ex10-2','範例 10(2)','分母是小數（二）','2:00'],['ex11','範例 11','多重括號','2:14'],['ex12','範例 12','特殊分數方程式','2:07']
+ ].map(([id,lab,name,t])=>({id,lab,name,type:'3-2 課本範例',t}))},
+{title:'課本練習 1～5',page:'3-2',url:'3-2-practice1-5/',dl:{path:'offline/3-2-practice1-5-offline.html',name:'3-2練習題1-5_白板講解.html'},lead:'範例旁的練習：天平、一次方程式(1)(2)、混合型找錯步驟與小數分母，逐題配圖解動畫、語音旁白與字幕，練習 2、5 分小題。',items:[
+ ['p1','練習 1','等量公理：哪個天平不平衡','3:06'],['p2-1','練習 2(1)','分數係數','1:22'],['p2-2','練習 2(2)','負分數係數加常數','1:16'],['p2-3','練習 2(3)','兩邊都有 x','1:36'],['p2-4','練習 2(4)','括號裡有分數','1:32'],['p2-5','練習 2(5)','小數方程式','1:40'],
+ ['p3','練習 3','分數係數乘括號','2:12'],['p4','練習 4','找出化簡的錯誤步驟','3:18'],['p5-1','練習 5(1)','分母是小數（一）','2:11'],['p5-2','練習 5(2)','分母是小數（二）','2:14']
+ ].map(([id,lab,name,t])=>({id,lab,name,type:'3-2 課本練習',t}))},
+{title:'課本範例 11～14',page:'p196～197',url:VURL,dl:{path:'offline/ex11-14-offline.html',name:'範例11-14_白板講解.html'},lead:'課本範例逐行手寫解題，可開語音旁白與字幕。',items:[
+ {id:'ex11',lab:'範例 11',name:'括號方程式',type:'多層括號，由內而外去括號再移項',t:'1:33'},
+ {id:'ex12',lab:'範例 12',name:'分數方程式',type:'分母 3、9、27、81，兩邊同乘最小公倍數',t:'1:31'},
+ {id:'ex13',lab:'範例 13',name:'絕對值方程式（一）',type:'|a|+4=10 與 |a+4|=10 的差別',t:'1:19'},
+ {id:'ex14',lab:'範例 14',name:'絕對值方程式（二）',type:'兩個絕對值相加，分段討論',t:'1:53'}]},
+{title:'上課範圍練習 1～4',page:'p196～197',url:'p196-197/',dl:{path:'offline/p196-197-offline.html',name:'p196-197練習題_白板講解.html'},lead:'右側練習與類題，每題約 3～4 分鐘。',items:[
+ {id:'px1',lab:'練習 1',name:'重括號型',type:'課本 p196～197',t:'3:30'},
+ {id:'px2',lab:'練習 2',name:'特殊分數型',type:'課本 p196～197',t:'3:32'},
+ {id:'px3',lab:'練習 3',name:'絕對值型（1）',type:'課外補充',t:'3:04'},
+ {id:'px4',lab:'練習 4',name:'絕對值型（2）',type:'課外補充',t:'3:49'}]},
+{title:'實力練功坊 第 7～26 題、精熟提升區',page:'p199～201',url:'p199-201/',dl:{path:'offline/p199-201-offline.html',name:'p199-201練習題_白板講解.html'},lead:'每題含讀題、分層解題、重要觀念、常錯提醒、想一想與類題，約 3～4 分鐘。',items:[
+ ['q7','第 7 題','線段與繩長列式','p199','3:52'],['q8','第 8 題','相反數列式','p199','3:16'],['q9','第 9 題','兩數和差列式','p199','3:26'],['q10','第 10 題','票價應用題','p199','3:17'],['q11','第 11 題','找解為 -4 的方程式','p199','3:23'],['q12','第 12 題','移項與係數的判斷','p199','3:19'],['q13','第 13 題','5x=10x 的解','p199','3:06'],['q14','第 14 題','分數型方程式','p199','3:13'],['q15','第 15 題','已知根求 a','p199','3:18'],['q16','第 16 題','數字塔求 x','p199','3:07'],
+ ['q17','第 17 題','分母小數化整數','p200','3:19'],['q18','第 18 題','小數係數去小數點','p200','3:16'],['q19','第 19 題','去分母','p200','3:10'],['q20','第 20 題','表格求 a、b','p200','3:20'],['q21','第 21 題','找出解題錯誤','p200','3:12'],['q22','第 22 題','天平比輕重','p200','3:04'],['q23','第 23 題','方程式與恆等式','p200','3:10'],['q24','第 24 題','月曆日期問題','p200','3:15'],
+ ['q25','第 25 題','BMI 公式代入','p201','3:09'],['q26-1','第 26(1) 題','兩邊有括號','p201','2:59'],['q26-2','第 26(2) 題','分數係數去分母','p201','3:15'],['q26-3','第 26(3) 題','多個分數項','p201','3:06'],['q26-4','第 26(4) 題','小數與帶分數','p201','3:08'],['q26-5','第 26(5) 題','多層括號','p201','3:11'],
+ ['m1','精熟 1','天平找矛盾','p201','3:12'],['m2','精熟 2','絕對值和為 0','p201','3:19'],['m3','精熟 3','撕掉與塗汙的表格','p201','3:13'],['m4','精熟 4','魔方陣','p201','3:08'],['m5','精熟 5','百分比列式','p201','3:02']
+ ].map(([id,lab,name,pg,t])=>({id,lab,name,type:'課本 '+pg,t}))},
+{title:'經典試題觀摩 1～7',page:'p204',url:'p204/',dl:{path:'offline/p204-offline.html',name:'p204經典試題_白板講解.html'},lead:'經典 1～4 列式、5～7 解方程式，每題約 3～3.5 分鐘。',items:[
+ ['c1','經典 1','打折服飾列式','列式'],['c2','經典 2','甜點單價列式','列式'],['c3','經典 3','禮物總價列式','列式'],['c4','經典 4','圖書禮券列式','列式'],
+ ['c5','經典 5','多層括號方程式','解方程式'],['c6','經典 6','除以分數方程式','解方程式'],['c7','經典 7','分數去分母方程式','解方程式']
+ ].map(([id,lab,name,type])=>({id,lab,name,type,t:''}))},
+{sec:'3-3 應用問題・白板講解影片',title:'觀念＋課本範例 1～13',page:'3-3',url:'3-3-applied/',dl:{path:'offline/3-3-applied-offline.html',name:'3-3應用問題_白板講解.html'},lead:'先看解應用問題的五個步驟與「無解」的檢驗，再逐題看範例：讀題畫圖、列式、解方程式、檢查合不合理、寫答案，每題配情境圖解動畫、語音旁白與字幕。',items:[
+ ['con','觀念','解應用問題五步驟、無解檢驗','3:04'],['ex1','範例 1','連續整數','2:26'],['ex2','範例 2','繩子對摺垂入井中','2:28'],['ex3','範例 3','原子筆與鉛筆','1:43'],['ex4','範例 4','成本、定價、打折','2:15'],['ex5','範例 5','父子年齡','2:15'],['ex6','範例 6','相反數','1:54'],['ex7','範例 7','籃球社人數（無解）','2:07'],
+ ['ex8','範例 8','梨子買賣','2:02'],['ex9','範例 9','通話費率方案','2:50'],['ex10','範例 10','二位數對調','1:54'],['ex11','範例 11','食鹽水濃度','2:18'],['ex12','範例 12','速率：上下山','2:14'],['ex13','範例 13','工作問題：uPad 電量','2:26']
+ ].map(([id,lab,name,t])=>({id,lab,name,type:'3-3 應用問題',t}))}];
+const LINKS={hx:{hw:{},video:{'3-2':VURL,'3-3':'3-3-applied/'},exam:{}},sy:{hw:{},video:{},exam:{}}};
+
+// 航海家課程紀錄（依課堂公告原文整理，新的放最前面）
+const LOG=[
+{d:'115.12.18（五）',v:1,pdf:'1151218',p:['3-2 解特殊分數型方程式、絕對值型方程式。','小考3-1, 3-2與檢討。'],h:['上課範圍右側練習與類題（p196~197）。','3-2 經典試題觀摩（p204）。','3-2實力練功坊基礎練習區第11~25題（p199~201）。'],n:['下次上課時間為：12/23（三）17:00-18:30。']},
+{d:'115.12.16（三）',pdf:'1151216',p:['3-2 解一元一次方程式進階題。','小考3-2與檢討。'],h:['上課範圍右側練習與類題（p192,194~196）。','3-2 實力練功坊基礎練習區第26題（p201）。'],n:['下次上課時間為：12/18（五）17:00-18:30。']},
+{d:'115.12.11（五）',pdf:'1151211',p:['檢討作業。','3-2 一元一次方程式的列式、解一元一次方程式。'],h:['上課範圍右側練習與類題（p193~194）。','3-1 經典試題觀摩（p186）。','3-2實力練功坊基礎練習區第1~10題（p198~199）。'],n:['下次上課時間為：12/16（三）17:00-18:30。','下週小考3-2上課範圍，不及格的同學下課後要留班輔導。']},
+{d:'115.12.09（三）',pdf:'1151209',vl:[['3-1 練習講解（12/09 作業）','3-1-practice/#ar-1']],p:['3-1 代數式化簡進階題與應用題。','檢討作業與小考。'],h:['上課範圍右側練習與類題（p177~179）。','3-1 實力練功坊基礎練習區第17,20題（p182）、精熟提升區第1題（p183）。'],n:['下次上課時間為：12/11（五）17:00-18:30。']},
+{d:'115.12.04（五）',pdf:'1151204',vl:[['3-1 練習講解（12/04 作業）','3-1-practice/#ar0']],p:['3-1 一元一次式的運算。'],h:['上課範圍右側練習（p175~176）。','3-1 實力練功坊基礎練習區第8,9,14~16,18,19,21~26題（p180~183）。'],n:['下次上課時間為：12/09（三）17:00-18:30。','下週小考3-1 代數式的四則運算，不及格的同學下課後要留班輔導。']},
+{d:'115.12.02（三）',pdf:'1151202',vl:[['3-1 練習講解（12/02 作業）','3-1-practice/#jian2']],p:['3-1 以文字符號列式、求代數式的值。'],h:['上課範圍右側練習與類題（p170~171）。','3-1 實力練功坊基礎練習區主題1、主題2選擇題（p180~181）。'],n:['下次上課時間為：12/04（五）17:00-18:30。']}
+];
+const QUIZ=[['115.12.04（五）公告','下週小考3-1 代數式的四則運算，不及格的同學下課後要留班輔導。'],['115.12.11（五）公告','下週小考3-2上課範圍，不及格的同學下課後要留班輔導。'],['115.12.18（五）課堂','小考3-1, 3-2與檢討。']];
+const vch=g=>/^3-1/.test(g.page)?'3-1':/^3-3/.test(g.page)?'3-3':'3-2';
+const vgroup=g=>`<details class="card lgc" open><summary><b>${g.title}</b>　${/^p/.test(g.page)?'課本 '+g.page:g.page}・${g.items.length} 支</summary><div class="lgb" style="display:block"><p class="lead" style="margin:6px 0 10px">${g.lead}　<a class="go" href="${g.url}" target="_blank" rel="noopener">整頁</a>${g.dl?` <a class="go" href="${g.dl.path}" download="${g.dl.name}" title="單一 HTML 檔，用 Chrome 打開就能播放，不用上網">下載離線版</a>`:''}</p>${g.items.map(v=>`<div class="row"><div class="t"><span class="u">${v.lab}</span>${v.name}<small>${v.type}${v.t?'・約 '+v.t:''}</small></div><a class="go" href="${g.url}#${v.id}" target="_blank" rel="noopener">觀看</a></div>`).join('')}</div></details>`;
+const vcard=(u,btn)=>`<div class="card"><div class="vid"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg></div><h3><span class="u">${u[0]}</span>${u[1]}</h3>${btn}</div>`;
+function vidHtml(){return `<p class="lead" style="margin-bottom:12px">講解影片依章節、單元排列。逐行手寫解題，可開語音旁白與字幕。點單元卡片的「看講解」跳到那個單元，點「整頁」可依序看完，點「觀看」直接跳到那一題。</p>${CH.map(c=>{const us=U.filter(u=>u[0][0]===c[0]);return `<div class="chap"><span>${c[1]}</span></div><div class="grid">${us.map(u=>{const gs=VG.filter(g=>vch(g)===u[0]),n=gs.reduce((a,g)=>a+g.items.length,0);return vcard(u,gs.length?`<button class="go" type="button" data-jump="v-${u[0]}">看講解（${gs.length} 組・${n} 支）</button>`:'<span class="todo">影片待填</span>')}).join('')}</div>${us.filter(u=>VG.some(g=>vch(g)===u[0])).map(u=>`<h3 class="vsec" id="v-${u[0]}" tabindex="-1"><span class="u">${u[0]}</span>${u[1]}・白板講解影片</h3>${VG.filter(g=>vch(g)===u[0]).map(vgroup).join('')}`).join('')}`}).join('')}`}
+const ol=a=>`<ol class="lg">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+function logHtml(){const nx=LOG[0].n[0].replace('下次上課時間為：','').replace(/。$/,'');return `<div class="score"><div><div class="big" style="font-size:clamp(22px,5vw,32px)">${nx}</div>下次上課時間</div></div><div class="chap"><span>課程進度與作業</span></div><p class="lead" style="margin-bottom:12px">依每堂課公告整理，最新的在最上面。提供學生、家長參考。</p><div class="logs">${LOG.map((x,i)=>`<details class="card lgc" ${i<2?'open':''}><summary><b>${x.d}</b> 航海家國一數學課${i===0?'<span class="new">最新</span>':''}</summary><div class="lgb"><div><h3>進度</h3>${ol(x.p)}</div><div><h3>作業</h3>${ol(x.h)}${x.pdf?`<a class="go" style="margin-top:6px" href="pdf/${x.pdf}.pdf" download="${x.pdf}_航海家數學作業.pdf" title="不含答案的空白題目，可以印出來重複練習">下載空白練習卷 PDF</a>`:''}</div><div><h3>備註</h3>${ol(x.n)}</div></div></details>`).join('')}</div><div class="chap"><span>各單元作業連結</span></div>`}
+// STELLA（玟槿）行事曆：依「115年開學行程」表玟槿那一列整理（12/14～1/24）
+const WD='日一二三四五六',fd=d=>`${d.getMonth()+1}/${d.getDate()}（${WD[d.getDay()]}）`;
+const CAL=[];
+for(let d=new Date(2026,11,14);d<=new Date(2027,0,24);d.setDate(d.getDate()+1)){const w=d.getDay(),l=[];
+ if(w===2)l.push(['英檢初級說寫','晚上7:30-9:30',21.5,'']);
+ if(w===3)l.push(['數學班','下午5:00-6:30',18.5,'m']);
+ if(w===5)l.push(['數學班','下午5:00-6:30',18.5,'m'],['英檢初級說寫','晚上7:30-9:30',21.5,'']);
+ if(d.getFullYear()===2027&&d.getMonth()===0&&d.getDate()===14)l.unshift(['第三次段考','',24,'x']);
+ CAL.push({d:new Date(d),l});}
+const EXAM=new Date(2027,0,14);
+function nextEv(){const now=new Date();for(const c of CAL)for(const e of c.l){const end=new Date(c.d);end.setMinutes(e[2]*60);if(end>now)return [c.d,e]}return null}
+function calHtml(){const t=new Date();t.setHours(0,0,0,0);const left=Math.round((EXAM-t)/864e5);
+ const wk=[];for(let i=0;i<CAL.length;i+=7)wk.push(CAL.slice(i,i+7));
+ return `<span class="zlabel">STELLA（玟槿）</span><h2>行事曆</h2><p class="lead">依「115年開學行程」表整理，期間 12/14～1/24。</p>
+ <div class="score"><div><div class="big">${left>0?left+' 天':left===0?'就是今天':'已結束'}</div>${left>=0?'距離第三次段考 1/14（四）':'第三次段考 1/14（四）'}</div></div>
+ <div class="chap"><span>每週固定行程</span></div>
+ <div class="row"><div class="t"><span class="u">週二</span>英檢初級說寫　晚上7:30-9:30</div></div>
+ <div class="row"><div class="t"><span class="u">週三</span>數學班　下午5:00-6:30<small>與航海家國一數學課公告的 17:00-18:30 相同</small></div></div>
+ <div class="row"><div class="t"><span class="u">週五</span>數學班　下午5:00-6:30；英檢初級說寫　晚上7:30-9:30<small>數學班與航海家國一數學課公告的 17:00-18:30 相同</small></div></div>
+ <div class="chap"><span>逐週行程</span></div>
+ <div class="wkh">${'一二三四五六日'.split('').map(x=>`<div>${x}</div>`).join('')}</div>
+ ${wk.map(w=>`<div class="wkt">${fd(w[0].d)}～${fd(w[6].d)}</div><div class="wk">${w.map(c=>`<div class="day ${c.l.length?'':'empty'} ${+c.d===+t?'today':''}"><div class="dt">${fd(c.d)}${+c.d===+t?' 今天':''}</div>${c.l.map(e=>`<div class="ev ${e[3]}">${e[0]}${e[1]?'<br>'+e[1]:''}</div>`).join('')}</div>`).join('')}</div>`).join('')}`}
+function renderNext(){const n=nextEv(),a=$('nextev');a.innerHTML=n?`<small>STELLA 下一個行程</small><b>${fd(n[0])} ${n[1][0]}${n[1][1]?'　'+n[1][1]:''}</b>`:'<small>STELLA 行事曆</small><b>查看全部行程</b>'}
+const S=[['cal','行事曆'],['hw','作業連結'],['sol','題目解析'],['key','重要考題'],['video','影片解析'],['exam','考試卷'],['wrong','錯題區'],['think','數學思理區']];
+
+const SOL=[
+{u:'1-1',q:'數線上 A 點表示 −3，B 點表示 5。求 A、B 兩點的距離，以及 AB 中點所表示的數。',s:['兩點距離＝右邊的數減左邊的數：5 − (−3)','5 − (−3) ＝ 5 + 3 ＝ 8','中點＝兩數相加再除以 2：(−3 + 5) ÷ 2 ＝ 2 ÷ 2 ＝ 1'],a:'距離是 8，中點表示 1'},
+{u:'1-2',q:'計算 (−12) + 7 − (−9) − 15',s:['減去負數等於加上正數：(−12) + 7 + 9 − 15','正數合併：7 + 9 ＝ 16；負數合併：(−12) + (−15) ＝ −27','16 + (−27) ＝ −11'],a:'−11'},
+{u:'1-3',q:'計算 18 ÷ (−3) × 2 − (−4) × (−5)',s:['先乘除、後加減，同級運算由左而右','18 ÷ (−3) ＝ −6，再 −6 × 2 ＝ −12','(−4) × (−5) ＝ 20（負負得正）','−12 − 20 ＝ −32'],a:'−32'},
+{u:'1-4',q:'把 4800000 和 0.000305 寫成科學記號。',s:['科學記號的形式是 a × 10<sup>n</sup>，其中 1 ≤ a ＜ 10','4800000：小數點往左移 6 位得 4.8，所以是 4.8 × 10<sup>6</sup>','0.000305：小數點往右移 4 位得 3.05，所以是 3.05 × 10<sup>−4</sup>'],a:'4.8 × 10<sup>6</sup>；3.05 × 10<sup>−4</sup>'},
+{u:'2-1',q:'把 360 做質因數分解，並用指數記法表示。',s:['用短除法：360 ÷ 2 ＝ 180，180 ÷ 2 ＝ 90，90 ÷ 2 ＝ 45','45 ÷ 3 ＝ 15，15 ÷ 3 ＝ 5，5 是質數，停止','360 ＝ 2 × 2 × 2 × 3 × 3 × 5'],a:'360 ＝ '+p(2,3)+' × '+p(3,2)+' × 5'},
+{u:'2-2',q:'紅燈每 12 秒閃一次，綠燈每 18 秒閃一次。兩燈同時閃後，至少再過幾秒會再同時閃？',s:['「再同時發生」要找最小公倍數','12 ＝ '+p(2,2)+' × 3，18 ＝ 2 × '+p(3,2),'最小公倍數取每個質因數的最高次方：'+p(2,2)+' × '+p(3,2)+' ＝ 36'],a:'36 秒'},
+{u:'2-3',q:'計算 ('+'−'+fr(3,4)+') + '+fr(5,6)+' ÷ (−'+fr(2,3)+')',s:['先算除法：除以一個數等於乘以它的倒數',fr(5,6)+' ÷ (−'+fr(2,3)+') ＝ '+fr(5,6)+' × (−'+fr(3,2)+') ＝ −'+fr(15,12)+' ＝ −'+fr(5,4),'−'+fr(3,4)+' + (−'+fr(5,4)+') ＝ −'+fr(8,4)+' ＝ −2'],a:'−2'},
+{u:'2-4',q:'計算 '+p(2,5)+' × '+p(2,3)+' ÷ '+p(2,6),s:['同底數相乘，指數相加：'+p(2,5)+' × '+p(2,3)+' ＝ '+p(2,8),'同底數相除，指數相減：'+p(2,8)+' ÷ '+p(2,6)+' ＝ '+p(2,2),p(2,2)+' ＝ 4'],a:'4'},
+{u:'3-1',q:'化簡 3(2x − 5) − 2(x − 4)',s:['用分配律去括號：3(2x − 5) ＝ 6x − 15','−2(x − 4) ＝ −2x + 8（−2 乘 −4 得 +8）','合併同類項：6x − 2x − 15 + 8 ＝ 4x − 7'],a:'4x − 7'},
+{u:'3-2',q:'解方程式 5x − 7 ＝ 2x + 8',s:['移項要變號：5x − 2x ＝ 8 + 7','3x ＝ 15，兩邊同除以 3：x ＝ 5','驗算：左邊 25 − 7 ＝ 18，右邊 10 + 8 ＝ 18，相等'],a:'x ＝ 5'},
+{u:'3-2',q:'解方程式 '+fr('x + 1',2)+' − '+fr('x − 2',3)+' ＝ 1',s:['兩邊同乘以 2 和 3 的最小公倍數 6：3(x + 1) − 2(x − 2) ＝ 6','去括號：3x + 3 − 2x + 4 ＝ 6','x + 7 ＝ 6，所以 x ＝ −1','驗算：'+fr(0,2)+' − '+fr('−3',3)+' ＝ 0 + 1 ＝ 1'],a:'x ＝ −1'},
+{u:'3-3',q:'小美買每枝 15 元的筆和每本 25 元的筆記本，共 10 件，花了 190 元。筆買了幾枝？',s:['設筆買 x 枝，筆記本就是 (10 − x) 本','列式：15x + 25(10 − x) ＝ 190','15x + 250 − 25x ＝ 190，−10x ＝ −60，x ＝ 6','驗算：6 枝筆 90 元，4 本筆記本 100 元，合計 190 元'],a:'筆買了 6 枝（筆記本 4 本）'}
+];
+
+const KEY=[
+{u:'1-1',q:'下列哪一個數最大？',c:['−5','|−3|','−(−2)','−|4|'],a:1,e:'|−3| ＝ 3，−(−2) ＝ 2，−|4| ＝ −4，所以最大的是 |−3|。'},
+{u:'1-2',q:'若 a ＝ −6，b ＝ 4，則 a − b − |a| ＝ ？',c:['−16','−4','4','16'],a:0,e:'−6 − 4 − |−6| ＝ −6 − 4 − 6 ＝ −16。'},
+{u:'1-3',q:'(−24) ÷ (−4) × (−3) ＝ ？',c:['18','−2','−18','2'],a:2,e:'由左而右：(−24) ÷ (−4) ＝ 6，6 × (−3) ＝ −18。不能先算 (−4) × (−3)。'},
+{u:'1-4',q:'下列哪一個是正確的科學記號？',c:['12 × 10<sup>5</sup>','0.8 × 10<sup>3</sup>','10 × 10<sup>4</sup>','3.6 × 10<sup>−2</sup>'],a:3,e:'科學記號 a × 10<sup>n</sup> 要 1 ≤ a ＜ 10，只有 3.6 符合。'},
+{u:'1-4',q:'−3<sup>2</sup> + (−2)<sup>3</sup> ＝ ？',c:['1','−1','−17','17'],a:2,e:'−3<sup>2</sup> ＝ −9（只有 3 平方），(−2)<sup>3</sup> ＝ −8，相加得 −17。'},
+{u:'2-1',q:'下列哪一個數是質數？',c:['51','61','57','91'],a:1,e:'51 ＝ 3 × 17，57 ＝ 3 × 19，91 ＝ 7 × 13，只有 61 是質數。'},
+{u:'2-2',q:'甲 ＝ '+p(2,3)+' × 3 × '+p(5,2)+'，乙 ＝ '+p(2,2)+' × '+p(3,2)+' × 7，甲、乙的最大公因數是？',c:[p(2,2)+' × 3',p(2,3)+' × '+p(3,2)+' × '+p(5,2)+' × 7','2 × 3',p(2,2)+' × '+p(3,2)],a:0,e:'最大公因數取共同質因數的較低次方：2 取 '+p(2,2)+'，3 取 3<sup>1</sup>，5 和 7 不是共同的。'},
+{u:'2-3',q:fr(1,2)+' − '+fr(2,3)+' × '+fr(3,4)+' ＝ ？',c:['−'+fr(1,8),fr(1,8),'0',fr(1,4)],a:2,e:'先乘：'+fr(2,3)+' × '+fr(3,4)+' ＝ '+fr(1,2)+'，再 '+fr(1,2)+' − '+fr(1,2)+' ＝ 0。'},
+{u:'2-4',q:p(2,10)+' ÷ '+p(2,4)+' × ('+p(2,2)+')<sup>2</sup> ＝ ？',c:[p(2,8),p(2,10),p(2,12),p(2,16)],a:1,e:p(2,10)+' ÷ '+p(2,4)+' ＝ '+p(2,6)+'，('+p(2,2)+')<sup>2</sup> ＝ '+p(2,4)+'，'+p(2,6)+' × '+p(2,4)+' ＝ '+p(2,10)+'。'},
+{u:'3-1',q:'化簡 2(3x − 1) − (x − 5) ＝ ？',c:['5x − 7','7x + 3','5x − 3','5x + 3'],a:3,e:'6x − 2 − x + 5 ＝ 5x + 3。括號前是負號，裡面每一項都要變號。'},
+{u:'3-2',q:'若 x ＝ 2 是方程式 3x + a ＝ 4x − 1 的解，則 a ＝ ？',c:['−1','1','3','7'],a:1,e:'把 x ＝ 2 代入：6 + a ＝ 8 − 1 ＝ 7，所以 a ＝ 1。'},
+{u:'3-3',q:'爸爸今年 40 歲，兒子 12 歲。幾年後爸爸的年齡是兒子的 3 倍？',c:['2 年','4 年','6 年','8 年'],a:0,e:'設 x 年後：40 + x ＝ 3(12 + x)，40 + x ＝ 36 + 3x，x ＝ 2。驗算：42 ＝ 3 × 14。'}
+];
+
+const STRAT=[['讀懂題目','讀兩次，圈出已知條件和要求的答案。'],['畫出來','用數線、圖形或表格把題目畫出來。'],['找關係','看數字之間有沒有規律、能不能分組或約分。'],['列式子','設未知數 x，把文字翻成算式或方程式。'],['算仔細','注意正負號、括號和運算順序。'],['回頭檢查','把答案代回題目，看合不合理、單位對不對。']];
+const TRAPS=[
+['−3<sup>2</sup> 和 (−3)<sup>2</sup> 不一樣','−3<sup>2</sup> ＝ −9，(−3)<sup>2</sup> ＝ 9。'],
+['減去負數要變加','a − (−b) ＝ a + b。'],
+['同級運算由左而右','12 ÷ 2 × 3 ＝ 18，不是 2。'],
+['括號前是負號，裡面每項都變號','−(x − 4) ＝ −x + 4。'],
+['移項要變號','x + 5 ＝ 9，所以 x ＝ 9 − 5 ＝ 4。'],
+['分數加減要通分，乘除不用',fr(1,2)+' + '+fr(1,3)+' ＝ '+fr(3,6)+' + '+fr(2,6)+' ＝ '+fr(5,6)+'。'],
+['科學記號的 a 要在 1 到 10 之間','1 ≤ a ＜ 10，所以 25 × 10<sup>3</sup> 要改成 2.5 × 10<sup>4</sup>。']];
+const PUZ=[
+{q:'計算 1 + (−2) + 3 + (−4) + … + 99 + (−100)',h:['試試看兩個兩個一組：[1 + (−2)]、[3 + (−4)]……','每一組的和都是 −1。','1 到 100 共 100 個數，兩個一組共 50 組。'],a:'50 × (−1) ＝ −50'},
+{q:'一個數的 3 倍減 7，等於這個數的一半加 8。這個數是多少？',h:['設這個數是 x，把句子翻成式子。','3x − 7 ＝ '+fr('x',2)+' + 8','兩邊同乘以 2：6x − 14 ＝ x + 16，所以 5x ＝ 30。'],a:'x ＝ 6（驗算：18 − 7 ＝ 11，3 + 8 ＝ 11）'},
+{q:'有一個正整數，除以 4 餘 3，除以 6 餘 5。這個數最小是多少？',h:['兩個餘數都比除數少 1，把這個數加 1 看看。','這個數加 1 以後，能同時被 4 和 6 整除。','4 和 6 的最小公倍數是 12。'],a:'12 − 1 ＝ 11（驗算：11 ÷ 4 餘 3，11 ÷ 6 餘 5）'}];
+
+let zone='hx',sec='hw',solF='all',keyF='all',ans={},stepN={},hintN={};
+
+function linkBtn(url){return /^(https:\/\/|[\w.-]+\/)/.test(url||'')?`<a class="go" href="${esc(url)}" target="_blank" rel="noopener">開啟</a>`:'<span class="todo">待填</span>'}
+function chapterChips(cur,act){return `<div class="chips">${[['all','全部單元'],...CH.map(c=>[c[0],c[1].replace(/　.*/,'')])].map(([k,l])=>`<button class="chip" data-act="${act}" data-k="${k}" aria-pressed="${cur===k}">${l}</button>`).join('')}</div>`}
+function head(t,lead){return `<span class="zlabel">${Z[zone].name}</span><h2>${t}</h2><p class="lead">${lead}</p>`}
+
+const R={
+hw(){const L=LINKS[zone].hw;return head('作業連結',zone==='hx'?'每堂課的進度、作業頁碼與題號，以及各單元作業連結。':`${Z[zone].hw}依單元排列，點「開啟」就能進入作業。`)+(zone==='hx'?logHtml():'')+CH.map(c=>`<div class="chap"><span>${c[1]}</span></div>`+U.filter(u=>u[0][0]===c[0]).map(u=>`<div class="row"><div class="t"><span class="u">${u[0]}</span>${u[1]}<small>${Z[zone].hw}</small></div>${linkBtn(L[u[0]])}</div>`).join('')).join('')},
+video(){const L=LINKS[zone].video;return head('影片解析','每個單元一支重點講解影片，看完再去做題目解析，效果最好。')+(zone==='hx'?vidHtml():`<div class="grid">${U.map(u=>{const ok=/^(https:\/\/|[\w.-]+\/)/.test(L[u[0]]||'');return `<div class="card"><div class="vid"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg></div><h3><span class="u">${u[0]}</span>${u[1]}</h3>${ok?linkBtn(L[u[0]]):'<span class="todo">影片待填</span>'}</div>`}).join('')}</div>`)},
+exam(){const L=LINKS[zone].exam;return head('考試卷','考前拿來模擬練習，寫完對答案，把錯的題目記到錯題區。')+(zone==='hx'?`<div class="chap"><span>小考公告</span></div>${QUIZ.map(q=>`<div class="row"><div class="t"><small>${q[0]}</small>${q[1]}</div></div>`).join('')}<div class="chap"><span>考試卷</span></div>`:'')+Z[zone].ex.map((n,i)=>`<div class="row"><div class="t">${n}<small>範圍待填</small></div>${linkBtn(L[i])}</div>`).join('')},
+sol(){const list=SOL.map((x,i)=>[x,i]).filter(([x])=>solF==='all'||x.u[0]===solF);return head('題目解析','先自己想，再按「下一步」一步一步看解法。')+chapterChips(solF,'solf')+`<div class="grid">${list.map(([x,i])=>{const n=stepN[i]||0,all=n>=x.s.length;return `<div class="card"><div class="u">${x.u}　${uname(x.u)}</div><p class="q">${x.q}</p><ol class="steps">${x.s.map((s,j)=>`<li class="${j<n?'on':''}">${s}</li>`).join('')}</ol><div class="ans ${all?'on':''}">答案：${x.a}</div><div class="acts">${all?`<button class="btn sm" data-act="reset" data-i="${i}">重看一次</button>`:`<button class="btn pri sm" data-act="step" data-i="${i}">${n?'下一步':'看解析'}</button><button class="btn sm" data-act="all" data-i="${i}">全部顯示</button>`}</div></div>`}).join('')}</div>`},
+key(){const list=KEY.map((x,i)=>[x,i]).filter(([x])=>keyF==='all'||x.u[0]===keyF);const done=list.filter(([,i])=>i in ans).length,right=list.filter(([x,i])=>ans[i]===x.a).length,pct=list.length?Math.round(done/list.length*100):0;
+ return head('重要考題','段考常見題型，選了答案馬上知道對錯和原因。')+chapterChips(keyF,'keyf')+`<div class="score"><div><div class="big">${right} / ${list.length}</div>答對題數</div><div class="bar" aria-label="完成度 ${pct}%"><i style="width:${pct}%"></i></div><button class="btn sm" style="border-color:#fff;color:#fff" data-act="redo">重新作答</button></div><div class="grid">${list.map(([x,i])=>{const a=ans[i],has=a!==undefined;return `<div class="card"><div class="u">${x.u}　${uname(x.u)}</div><p class="q">${x.q}</p><div class="chs">${x.c.map((c,j)=>`<button class="ch ${has&&j===x.a?'right':''} ${has&&j===a&&a!==x.a?'wrong':''}" data-act="pick" data-i="${i}" data-j="${j}" ${has?'disabled':''}>(${'ABCD'[j]}) ${c}</button>`).join('')}</div><div class="fb ${has?'on':''}">${has?(a===x.a?'<b class="ok">答對了！</b> ':'<b class="no">再想想。</b> 正確答案是 ('+'ABCD'[x.a]+')。'):''}${x.e}</div></div>`}).join('')}</div>`},
+think(){return head('數學思理區','解題不是背答案，是一套想法。遇到不會的題目，照這六步走。')+`<ol class="strat">${STRAT.map(s=>`<li><b>${s[0]}</b>${s[1]}</li>`).join('')}</ol><div class="chap"><span>國一上常見陷阱</span></div><ul class="traps">${TRAPS.map(t=>`<li><b>${t[0]}</b>：${t[1]}</li>`).join('')}</ul><div class="chap"><span>思考題：提示一次給一點</span></div><div class="grid">${PUZ.map((x,i)=>{const n=hintN[i]||0;return `<div class="card"><p class="q">${x.q}</p>${x.h.map((h,j)=>`<div class="hint ${j<n?'on':''}">提示 ${j+1}：${h}</div>`).join('')}<div class="ans ${n>x.h.length?'on':''}">答案：${x.a}</div><div class="acts">${n<x.h.length?`<button class="btn pri sm" data-act="hint" data-i="${i}">給我提示 ${n+1}</button>`:n===x.h.length?`<button class="btn pri sm" data-act="hint" data-i="${i}">看答案</button>`:`<button class="btn sm" data-act="hreset" data-i="${i}">再挑戰一次</button>`}</div></div>`}).join('')}</div>`}
+};
+
+function render(){
+ document.body.dataset.z=zone;
+ document.querySelectorAll('.zc').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===zone));
+ $('tabs').innerHTML=S.map(([k,l])=>`<button class="tab" data-s="${k}" ${k===sec?'aria-current="page"':''}>${l}</button>`).join('');
+ const w=sec==='wrong';$('wrongsec').hidden=!w;$('view').hidden=w;
+ if(w){$('wzone').textContent=Z[zone].name;renderW()}else $('view').innerHTML=sec==='cal'?calHtml():R[sec]();renderNext();
+}
+function go(z,s){const h=s==='cal'?'cal':z+'-'+s;if(location.hash.slice(1)!==h)location.hash=h;else{zone=z;sec=s;render()}}
+function route(){const h=location.hash.slice(1),m=h.match(/^(hx|sy)-(hw|sol|key|video|exam|wrong|think)$/);if(m){zone=m[1];sec=m[2]}else if(h==='cal')sec='cal';render()}
+
+// 數線刻度
+$('ticks').innerHTML=Array.from({length:11},(_,i)=>{const v=i-4,x=45+i*40;return `<line x1="${x}" y1="92" x2="${x}" y2="108" stroke="#fff" stroke-width="2"/><text x="${x}" y="134" text-anchor="middle">${v<0?'−'+(-v):v}</text>`}).join('');
+
+$('zones').addEventListener('click',e=>{const b=e.target.closest('.zc');if(b)go(b.dataset.z,sec==='cal'?'hw':sec)});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)go(zone,b.dataset.s)});
+$('view').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const i=+b.dataset.i,a=b.dataset.act;
+ if(a==='solf')solF=b.dataset.k;else if(a==='keyf')keyF=b.dataset.k;
+ else if(a==='step')stepN[i]=(stepN[i]||0)+1;else if(a==='all')stepN[i]=SOL[i].s.length;else if(a==='reset')stepN[i]=0;
+ else if(a==='pick')ans[i]=+b.dataset.j;else if(a==='redo')ans={};
+ else if(a==='hint')hintN[i]=(hintN[i]||0)+1;else if(a==='hreset')hintN[i]=0;
+ const y=scrollY;$('view').innerHTML=R[sec]();scrollTo(0,y);
+ const nb=document.querySelector(`#view [data-i="${i}"][data-act="${a}"]`)||document.querySelector(`#view [data-i="${i}"]`);if(nb&&a!=='solf'&&a!=='keyf'&&a!=='redo')nb.focus({preventScroll:true});
+ window.claude?.hot?.snapshot?.(()=>({zone,sec,solF,keyF,ans,stepN,hintN}));
+});
+$('view').addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;const t=$(b.dataset.jump);if(!t)return;t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});t.focus({preventScroll:true})});
+addEventListener('hashchange',route);
+
+// ===== 錯題區 =====
+const LK='steela-wrong-v1';
+let local=[],cloud=[],mode='local',col=null,wF='all',last=null,tt=0;
+try{local=JSON.parse(localStorage.getItem(LK))||[]}catch(e){local=[]}
+const saveLocal=()=>{try{localStorage.setItem(LK,JSON.stringify(local))}catch(e){setStore('這個瀏覽器不能存檔，重新整理後錯題會不見。')}};
+const setStore=t=>{$('wstore').textContent=t};
+const items=()=>mode==='cloud'?cloud:local;
+const nid=()=>'w'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const uopts=(all)=>(all?'<option value="all">全部單元</option>':'')+U.map(u=>`<option value="${u[0]}">${u[0]} ${u[1]}</option>`).join('');
+$('wunit').innerHTML=uopts(false);$('wfu').innerHTML=uopts(true);
+
+function renderW(){
+ const fu=$('wfu').value||'all';
+ const list=items().filter(x=>x.zone===zone&&(fu==='all'||x.unit===fu)&&(wF==='all'||(wF==='done')===!!x.done)).sort((a,b)=>b.at-a.at);
+ document.querySelectorAll('#wfilt .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===wF));
+ $('wlist').innerHTML=list.length?list.map(x=>`<div class="wi ${x.done?'done':''}"><div class="stamp">${x.done?'已訂正':'錯'}</div><div><div class="meta">${esc(x.unit)} ${esc(uname(x.unit))}・${esc(x.src)}・${esc(x.why)}・${new Date(x.at).toLocaleDateString('zh-TW')}</div><p>${esc(x.q)}</p>${x.mine?`<p><span class="k">我的答案</span>${esc(x.mine)}</p>`:''}${x.right?`<p><span class="k">正確答案</span>${esc(x.right)}</p>`:''}${x.note?`<p><span class="k">訂正筆記</span>${esc(x.note)}</p>`:''}</div><div class="acts"><button class="btn sm ${x.done?'':'pri'}" data-w="done" data-id="${esc(x.id)}">${x.done?'改回未訂正':'已訂正'}</button><button class="btn sm" data-w="del" data-id="${esc(x.id)}" style="border-color:var(--red);color:var(--red)">刪除</button></div></div>`).join(''):`<div class="empty">${items().some(x=>x.zone===zone)?'這個篩選條件下沒有錯題。':'還沒有錯題。寫錯的題目記下來，下次就不會再錯！'}</div>`;
+ const n=local.length;$('wmove').hidden=!(mode==='cloud'&&n);$('wmovebtn').textContent=`把這台裝置上的 ${n} 題搬到我的帳號`;
+}
+async function put(x){
+ if(mode==='cloud'){try{const {id,...b}=x;await col.doc(id).set(b);return}catch(e){mode='local';setStore('你的帳號在這個頁面不能存檔，錯題改存在這台裝置的瀏覽器裡。')}}
+ const k=local.findIndex(y=>y.id===x.id);if(k<0)local.push(x);else local[k]=x;saveLocal();renderW();
+}
+async function drop(id){
+ if(mode==='cloud'){try{await col.doc(id).delete();return}catch(e){}}
+ local=local.filter(y=>y.id!==id);saveLocal();renderW();
+}
+$('wform').addEventListener('submit',e=>{e.preventDefault();const q=$('wq').value.trim();if(!q){$('wq').focus();return}
+ put({id:nid(),zone,unit:$('wunit').value,src:$('wsrc').value,q,mine:$('wmine').value.trim(),right:$('wright').value.trim(),why:$('wwhy').value,note:$('wnote').value.trim(),done:false,at:Date.now()});
+ ['wq','wmine','wright','wnote'].forEach(i=>$(i).value='');$('wq').focus();toast('已存入錯題本',false);
+});
+$('wfilt').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){wF=c.dataset.f;renderW()}});
+$('wfu').addEventListener('change',renderW);
+$('wlist').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;const x=items().find(y=>y.id===b.dataset.id);if(!x)return;
+ if(b.dataset.w==='done')put({...x,done:!x.done});else{last={...x};drop(x.id);toast('已刪除一題',true)}});
+$('undo').addEventListener('click',()=>{if(last){put(last);last=null}$('toast').hidden=true});
+$('wmovebtn').addEventListener('click',async()=>{const b=$('wmovebtn');b.disabled=true;const mv=[...local];for(const x of mv){if(mode!=='cloud')break;const {id,...d}=x;try{await col.doc(id).set(d);local=local.filter(y=>y.id!==id)}catch(e){break}}saveLocal();b.disabled=false;renderW()});
+function toast(m,u){$('toastmsg').textContent=m;$('undo').hidden=!u;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('toast').hidden=true},5000)}
+
+(async()=>{try{
+ const cl=window.claude;if(!cl?.use)return;
+ const [user,db]=await Promise.all([cl.use('user'),cl.use('db')]);if(!user||!db)return;
+ const id=await user.id();if(!id)return;
+ col=db.collection('data/users/'+id);
+ const tm=setTimeout(()=>{if(mode!=='cloud')setStore('暫時連不上帳號，錯題先存在這台裝置的瀏覽器裡。')},10000);
+ col.onSnapshot(s=>{
+  if(mode!=='cloud'&&s.metadata.fromCache)return;
+  clearTimeout(tm);mode='cloud';
+  cloud=s.docs.map(d=>({...d.data(),id:d.id}));
+  setStore('錯題存在你的 Claude 帳號裡，換裝置登入也看得到，只有你自己看得到。');
+  if(sec==='wrong')renderW();
+ },()=>{clearTimeout(tm);mode='local';setStore('暫時連不上帳號，錯題先存在這台裝置的瀏覽器裡。');if(sec==='wrong')renderW()});
+}catch(e){}})();
+
+addEventListener('claude:export',e=>e.detail.setRows('#wlist',items().map(x=>({'區域':Z[x.zone]?.name||'','單元':x.unit+' '+uname(x.unit),'來源':x.src,'題目':x.q,'我的答案':x.mine,'正確答案':x.right,'錯誤原因':x.why,'訂正筆記':x.note,'已訂正':x.done?'是':'否'}))));
+
+const hot=window.claude?.hot;
+const start=d=>{if(d&&d.sec){({zone,sec,solF,keyF}=d);ans=d.ans||{};stepN=d.stepN||{};hintN=d.hintN||{};}route()};
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+
+// 第三次段考倒數（以台灣時間 1/14 00:00 為準）
+(()=>{const T=new Date('2027-01-14T00:00:00+08:00'),el=document.getElementById('cdn');if(!el)return;
+ let pv=[];const tick=()=>{let s=Math.floor((T-Date.now())/1000);if(s<=0){el.innerHTML='<span>段考就是今天，加油！</span>';document.getElementById('cd').classList.add('done');return}
+  const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60),sec=s%60,z=n=>String(n).padStart(2,'0');
+  const v=[String(d),z(h),z(m),z(sec)];
+  el.innerHTML=v.map((x,i)=>`<span${pv[i]!==undefined&&pv[i]!==x?' class="chg"':''}><b>${x}</b>${'天時分秒'[i]}</span>`).join('');pv=v};
+ tick();setInterval(tick,1000)})();
+// 下載離線版：用平台的 downloads 存檔；不能用時改成直接開啟檔案（可在 Chrome 用「另存網頁」）
+document.addEventListener('click',async e=>{const a=e.target.closest('a[data-dl]');if(!a)return;e.preventDefault();if(a.dataset.busy)return;a.dataset.busy=1;const old=a.textContent;a.textContent='準備中…';
+ try{const dl=await Promise.race([window.claude?.use?.('downloads'),new Promise(r=>setTimeout(()=>r(null),8000))]);if(!dl)throw{code:'unavailable'};
+  const txt=await (await fetch(a.dataset.dl)).text();await dl.save({filename:a.dataset.fn,data:txt});a.textContent='已下載 ✓';setTimeout(()=>a.textContent=old,4000);}
+ catch(err){const c=err&&err.code;if(c==='declined'||c==='rate_limited'){a.textContent=old}else{a.removeAttribute('data-dl');a.textContent='開啟離線檔（再按一次，用 Chrome 另存網頁）'}}
+ finally{delete a.dataset.busy}});
+// 空白練習卷 PDF：用 downloads 存檔；不能用時改成直接開啟 PDF
+document.addEventListener('click',async e=>{const a=e.target.closest('a[data-pdf]');if(!a)return;e.preventDefault();if(a.dataset.busy)return;a.dataset.busy=1;const old=a.textContent;a.textContent='準備中…';
+ try{const dl=await Promise.race([window.claude?.use?.('downloads'),new Promise(r=>setTimeout(()=>r(null),8000))]);if(!dl)throw{code:'unavailable'};
+  const blob=await (await fetch(a.dataset.pdf)).blob();await dl.save({filename:a.dataset.fn,data:blob});a.textContent='已下載 ✓';setTimeout(()=>a.textContent=old,4000);}
+ catch(err){const c=err&&err.code;if(c==='declined'||c==='rate_limited'){a.textContent=old}else{a.removeAttribute('data-pdf');a.textContent='開啟 PDF（再按一次）'}}
+ finally{delete a.dataset.busy}});
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#wform input,#wform textarea,#wform select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
