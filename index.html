@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>STELLA的數學站</title>
-<meta name="claude:search" content="國中七年級上學期數學的學習網站，分成航海家數學補習班區和介壽國中少宇數學區。有 STELLA 的行事曆與段考倒數；每區有作業連結、題目解析、重要考題、影片解析、考試卷、錯題區和數學思理區；學生可以一步一步看解題、做選擇題自我檢測、記錄自己的錯題與訂正。馬祖地景與戰地風格（閩東石頭屋聚落、燈塔、碉堡、坑道、軌條砦、藍眼淚、「枕戈待旦」標語牆），第三次段考倒數以紅色固定在右上角，含 3-1 代數式化簡練習題（12/02、12/04、12/09 作業，可下載離線版）與 3-2 方程式白板講解影片連結（皆可下載離線版；課本範例 5～12、課本練習 1～5、範例 11～14、p196～197 練習、p199～201 實力練功坊、p204 經典試題），以及 3-3 應用問題白板講解（解題五步驟、無解檢驗、課本範例 1～13，可下載離線版），像一本線上數學筆記或班級學習入口網站。">
+<meta name="claude:search" content="國中七年級上學期數學的學習網站，分成航海家數學補習班區和介壽國中少宇數學區。有 STELLA 的行事曆與段考倒數；每區有作業連結、題目解析、重要考題、影片解析、考試卷、錯題區和數學思理區；學生可以一步一步看解題、做選擇題自我檢測、記錄自己的錯題與訂正。馬祖地景與戰地風格（閩東石頭屋聚落、燈塔、碉堡、坑道、軌條砦、藍眼淚、「枕戈待旦」標語牆），第三次段考倒數以紅色固定在右上角，含 3-1 代數式化簡練習題（12/02、12/04、12/09 作業，可下載離線版）與面積問題互動白板家教（問題分析、答對才往下的關卡、類題挑戰）與 3-2 方程式白板講解影片連結（皆可下載離線版；課本範例 5～12、課本練習 1～5、範例 11～14、p196～197 練習、p199～201 實力練功坊、p204 經典試題），以及 3-3 應用問題白板講解（解題五步驟、無解檢驗、課本範例 1～13，可下載離線版），頁首還有 STELLA 白板家教入口（打字或拍照問題目，由 AI 邊講邊畫），像一本線上數學筆記或班級學習入口網站。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -27,6 +27,10 @@ h1{font:900 clamp(34px,6vw,52px)/1.05 "Space Grotesk","Noto Sans TC",sans-serif;
 .zc[aria-pressed=true]{background:#fff;color:#141a33;border-color:#fff}
 .zc[aria-pressed=true] span{opacity:.7}
 .nl{width:100%;height:auto;display:block}
+.tutor{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px 16px;min-height:56px;border-radius:14px;background:#fff;color:#141a33;text-decoration:none;max-width:30em;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tutor svg{flex:none;width:40px;height:40px}
+.tutor b{display:block;font-size:17px;line-height:1.3}.tutor span{display:block;font-size:14px;color:#566080}
+.tutor:hover{outline:3px solid #ffd23f}
 .nl text{fill:#fff;font:600 15px "Space Grotesk",sans-serif}
 nav.tabs{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
 @media(min-width:900px){nav.tabs{position:sticky;top:0}}
@@ -167,6 +171,16 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;back
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<style id="kai-font">
+:root{--kai:"DFKai-SB","BiauKai","標楷體","TW-Kai","LXGW WenKai TC","Kaiti TC",serif}
+body,body :not(i):not(code):not(pre):not(kbd){font-family:var(--kai)!important}
+body i{font-family:"Times New Roman",var(--kai)!important}
+.tutorfab{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 18px 0 12px;border-radius:999px;background:#d62839;color:#fff;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.tutorfab svg{width:30px;height:30px;flex:none}
+.tutorfab:hover{filter:brightness(1.08)}
+@media(max-width:600px){.tutorfab{min-height:46px;font-size:15px;padding:0 14px 0 10px}}
+</style>
 </head>
 <body data-z="hx">
 <div class="cd" id="cd" role="timer" aria-live="off"><small><span>第三次段考</span><span class="cdl">倒數・1/14（四）</span></small><div class="cdn" id="cdn"></div></div>
@@ -217,6 +231,7 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;back
     <button class="zc" data-z="sy" aria-pressed="false"><b>介壽國中少宇數學區</b><span>學校課程與段考準備</span></button>
    </div>
    <a class="nextev" href="#cal" id="nextev"></a>
+   <a class="tutor" href="https://claude.ai/artifact/V7NWBCo8rVKnTEqJhBWGGk" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="6" width="34" height="23" rx="3" fill="#f4f6f8" stroke="#141a33" stroke-width="2"/><path d="M9 22l6-7 5 4 8-9" fill="none" stroke="#d62839" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 29l-4 7M26 29l4 7" stroke="#141a33" stroke-width="2" stroke-linecap="round"/></svg><span><b>STELLA 白板家教</b><span>打字或拍照問題目，一步一步邊講邊畫（需登入 Claude，開新分頁）</span></span></a>
   </div>
   <svg class="nl" viewBox="0 0 460 170" role="img" aria-label="數線示意：−3 到 5 的距離是 8">
    <path d="M85 60 Q245 -10 405 60" fill="none" stroke="#ffd23f" stroke-width="3" stroke-dasharray="7 6"/>
@@ -228,6 +243,7 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;back
   </svg>
  </div>
 </header>
+<a class="tutorfab" href="https://claude.ai/artifact/V7NWBCo8rVKnTEqJhBWGGk" target="_blank" rel="noopener" aria-label="STELLA 白板家教（需登入 Claude，開新分頁）" title="需登入 Claude，開新分頁"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="6" width="34" height="23" rx="3" fill="#fff"/><path d="M9 22l6-7 5 4 8-9" fill="none" stroke="#d62839" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 29l-4 7M26 29l4 7" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><span style="display:flex;flex-direction:column;line-height:1.15">問白板家教<small style="font-size:11px;font-weight:400;opacity:.9">需登入 Claude</small></span></a>
 <nav class="tabs"><div class="wrap scroll"><div class="tabrow" id="tabs"></div></div></nav>
 <main>
  <div class="wrap">
@@ -360,6 +376,16 @@ const VG=[
  ['q20','第 20 題','直角圖形的周長','實力練功坊','1:23'],
  ['jj1','精熟提升區 第 1 題','奇數與偶數','實力練功坊','0:58']
  ].map(([id,lab,name,type,t])=>({id,lab,name,type,t}))},
+{title:'12/09 作業：面積問題・白板家教（互動版）',page:'3-1',url:'area-tutor/',dl:{path:'offline/area-tutor-offline.html',name:'面積問題練習_白板家教-離線版.html'},lead:'p177～179 面積問題：先做問題分析，再邊講邊畫；拼塊剪開拼回、彈跳數字與星星計數，每個關鍵都會停下來出題，答對才往下講，答錯有提示、可換個說法再聽一次，最後有類題自己挑戰。',items:[
+ ['s1','第 1 關','問題分析：已知、要求、哪裡特別','互動家教'],
+ ['s2','第 2 關','切割：要切哪一條對角線','互動家教'],
+ ['s3','第 3 關','上三角形：高落在延長線上','互動家教'],
+ ['s4','第 4 關','下三角形：分配律','互動家教'],
+ ['s5','第 5 關','合併：通分與合併同類項','互動家教'],
+ ['s6','第 6 關','代值驗算：x＝4 時面積 38','互動家教'],
+ ['s7','第 7 關','類題挑戰：換你自己答','互動家教'],
+ ['s8','第 8 關','重點回顧','互動家教']
+ ].map(([id,lab,name,type])=>({id,lab,name,type,t:''}))},
 {sec:'3-2 一元一次方程式・白板講解影片',title:'課本範例 5～12',page:'3-2',url:'3-2-ex5-12/',dl:{path:'offline/3-2-ex5-12-offline.html',name:'3-2範例5-12_白板講解.html'},lead:'天平、解方程式、去分母、小數分母、多重括號，逐題配圖解動畫、語音旁白與字幕，範例 6、10 分小題。',items:[
  ['ex5','範例 5','天平與等量公理','3:23'],['ex6-1','範例 6(1)','係數是整數','1:27'],['ex6-2','範例 6(2)','分數係數加常數','1:39'],['ex6-3','範例 6(3)','兩邊都有 x','1:29'],['ex6-4','範例 6(4)','兩邊都有括號','1:36'],['ex6-5','範例 6(5)','小數方程式','1:31'],
  ['ex7','範例 7','分數方程式（去分母）','2:01'],['ex8','範例 8','已知解求未知數 a','1:57'],['ex9','範例 9','找出化簡的錯誤步驟','2:33'],['ex10-1','範例 10(1)','分母是小數（一）','2:08'],['ex10-2','範例 10(2)','分母是小數（二）','2:00'],['ex11','範例 11','多重括號','2:14'],['ex12','範例 12','特殊分數方程式','2:07']
@@ -399,7 +425,7 @@ const LOG=[
 {d:'115.12.18（五）',v:1,pdf:'1151218',p:['3-2 解特殊分數型方程式、絕對值型方程式。','小考3-1, 3-2與檢討。'],h:['上課範圍右側練習與類題（p196~197）。','3-2 經典試題觀摩（p204）。','3-2實力練功坊基礎練習區第11~25題（p199~201）。'],n:['下次上課時間為：12/23（三）17:00-18:30。']},
 {d:'115.12.16（三）',pdf:'1151216',p:['3-2 解一元一次方程式進階題。','小考3-2與檢討。'],h:['上課範圍右側練習與類題（p192,194~196）。','3-2 實力練功坊基礎練習區第26題（p201）。'],n:['下次上課時間為：12/18（五）17:00-18:30。']},
 {d:'115.12.11（五）',pdf:'1151211',p:['檢討作業。','3-2 一元一次方程式的列式、解一元一次方程式。'],h:['上課範圍右側練習與類題（p193~194）。','3-1 經典試題觀摩（p186）。','3-2實力練功坊基礎練習區第1~10題（p198~199）。'],n:['下次上課時間為：12/16（三）17:00-18:30。','下週小考3-2上課範圍，不及格的同學下課後要留班輔導。']},
-{d:'115.12.09（三）',pdf:'1151209',vl:[['3-1 練習講解（12/09 作業）','3-1-practice/#ar-1']],p:['3-1 代數式化簡進階題與應用題。','檢討作業與小考。'],h:['上課範圍右側練習與類題（p177~179）。','3-1 實力練功坊基礎練習區第17,20題（p182）、精熟提升區第1題（p183）。'],n:['下次上課時間為：12/11（五）17:00-18:30。']},
+{d:'115.12.09（三）',pdf:'1151209',vl:[['3-1 練習講解（12/09 作業）','3-1-practice/#ar-1'],['面積問題白板家教（互動版）','area-tutor/#s1']],p:['3-1 代數式化簡進階題與應用題。','檢討作業與小考。'],h:['上課範圍右側練習與類題（p177~179）。','3-1 實力練功坊基礎練習區第17,20題（p182）、精熟提升區第1題（p183）。'],n:['下次上課時間為：12/11（五）17:00-18:30。']},
 {d:'115.12.04（五）',pdf:'1151204',vl:[['3-1 練習講解（12/04 作業）','3-1-practice/#ar0']],p:['3-1 一元一次式的運算。'],h:['上課範圍右側練習（p175~176）。','3-1 實力練功坊基礎練習區第8,9,14~16,18,19,21~26題（p180~183）。'],n:['下次上課時間為：12/09（三）17:00-18:30。','下週小考3-1 代數式的四則運算，不及格的同學下課後要留班輔導。']},
 {d:'115.12.02（三）',pdf:'1151202',vl:[['3-1 練習講解（12/02 作業）','3-1-practice/#jian2']],p:['3-1 以文字符號列式、求代數式的值。'],h:['上課範圍右側練習與類題（p170~171）。','3-1 實力練功坊基礎練習區主題1、主題2選擇題（p180~181）。'],n:['下次上課時間為：12/04（五）17:00-18:30。']}
 ];
