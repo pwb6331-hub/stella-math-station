@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>籃球得分題白板家教</title>
+<meta name="claude:search" content="國一上數學 3-3 應用問題「籃球得分題」的白板家教頁：書豪兩分球命中率 60%、三分球命中率 40%、共出手 20 次，求總得分。先問題分析，再用籃球、出手格子、命中打勾、得分方塊等有趣動畫，一步步設兩分球出手 x 次、算進球數與得分，合併後 x 抵銷得 24 分（選 D），並代 x＝5、10、15 驗算、說明每次出手平均 1.2 分的原因。關鍵處停下來出選擇題，答對才往下，答錯有提示與換個說法，最後有類題挑戰。附字幕與台灣女聲語音旁白。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf7ea,#14202b);--dot:light-dark(#e6dcc0,#24323f);--ink:light-dark(#1d2a3a,#eef2f5);--mute:light-dark(#5d6b7a,#a9b7c4);
+--hi:#ffd84a;--navy:#1d2a3a;--blue:#1f5fd1;--red:#d63a2f;--green:#17804a;--card:light-dark(#fff,#1c2b38);--line:light-dark(#e3dccb,#2f4152);
+--hand:"LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB","STKaiti",serif;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg) radial-gradient(var(--dot) 1.2px,transparent 1.3px) 0 0/22px 22px;color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,14px)}
+header{padding:22px 0 8px}
+h1{font:700 clamp(30px,4.6vw,48px)/1.08 var(--hand);margin:0}
+h1 mark{background:linear-gradient(transparent 55%,var(--hi) 55%);color:inherit;padding:0 .1em}
+.sub{color:var(--mute);margin:6px 0 0;font-size:15px}
+.prob{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 16px;margin:12px 0 0;font-size:16px}
+.prob b{display:inline-block;background:#f6a23c;color:#fff;border-radius:999px;padding:0 12px;margin-right:8px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 10px}
+.chips button{font:600 14px var(--sans);border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;min-height:38px;cursor:pointer}
+.chips button[aria-current=step]{background:var(--hi);border-color:#c99a00;color:#1d2a3a}
+.chips button.done::after{content:" ⭐"}
+.chips button:disabled{opacity:.45;cursor:not-allowed}
+.board{background:#fdfefd;color:#1d2330;border:10px solid #c5ccd3;border-radius:16px;box-shadow:0 6px 0 #9aa3ac,0 14px 30px #0002;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0;min-height:430px}
+.fig{padding:10px;border-right:2px dashed #dfe4e8;display:flex;flex-direction:column}
+.fig .tag{font:700 13px var(--sans);color:#6b7686}
+.fig svg{width:100%;height:auto;display:block;margin:auto 0}
+.fig svg text{font-family:var(--sans)}
+.notes{padding:12px 16px;overflow-y:auto;max-height:470px;font-family:var(--hand);font-size:clamp(18px,2vw,21px);scroll-behavior:smooth}
+.ln{margin:2px 0;line-height:1.55}
+.ln.m{color:#1d2330}.ln .n{font:13px var(--sans);color:#6b7686;margin-left:.6em}
+.ln.cur span:first-child{background:linear-gradient(transparent 62%,#fff0a0 62%)}
+.ln.k{background:#fff6c9;border-left:5px solid #e0a800;border-radius:6px;padding:4px 10px;margin:6px 0;font-size:.95em}
+.ln.w{color:#b3271e;font:14.5px/1.5 var(--sans);background:#fff0ee;border-radius:6px;padding:4px 10px;margin:6px 0}
+.ln.w::before{content:"⚠ 常錯　";font-weight:700}
+.ln.c{color:#17804a}
+.ln.a span{display:inline-block;border:3px solid #d63a2f;border-radius:10px;padding:2px 12px;color:#b3271e;font-weight:700;margin:4px 0}
+.ln.p{color:#1f5fd1;background:#eaf1ff;border-radius:8px;padding:6px 10px;margin:6px 0;font:15px/1.55 var(--sans)}
+.ln.r{background:#eef9f1;border:2px solid #17804a;border-radius:10px;padding:6px 12px;margin:8px 0;font:15px/1.6 var(--sans)}
+.ln.r b{color:#17804a}.ln.r ul{margin:4px 0 0;padding-left:1.2em}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.78em;line-height:1.1;margin:0 .12em}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .2em}.fr>span:last-child{padding:0 .2em}
+.quiz{grid-column:1/-1;border-top:3px solid #c5ccd3;background:#fffbea;padding:14px 16px;border-radius:0 0 6px 6px}
+.quiz[hidden]{display:none}
+.quiz h3{margin:0 0 10px;font:700 clamp(18px,2.2vw,22px)/1.4 var(--hand);color:#1d2a3a}
+.quiz h3::before{content:"🤔 換你答　";content:"換你答　";font:700 13px var(--sans);background:#1d2a3a;color:#fff;border-radius:999px;padding:2px 10px;margin-right:8px;vertical-align:3px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.opts button{font:600 17px var(--hand);min-height:48px;border:2px solid #1d2a3a;border-radius:12px;background:#fff;color:#1d2330;cursor:pointer;padding:6px 10px;box-shadow:0 3px 0 #1d2a3a}
+.opts button:hover:not(:disabled){background:#fff6c9}
+.opts button.no{border-color:#d63a2f;background:#ffecea;color:#b3271e;box-shadow:none;text-decoration:line-through}
+.opts button.ok{border-color:#17804a;background:#dff5e5;color:#0f5f35;box-shadow:none}
+.opts button:disabled{cursor:default}
+.fb{margin:10px 0 0;padding:8px 12px;border-radius:10px;font:15.5px/1.6 var(--sans)}
+.fb.hint{background:#ffecea;color:#8f1f17}.fb.ok{background:#dff5e5;color:#0f5f35}.fb.again{background:#eaf1ff;color:#163f8f}
+.qrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.qrow button{font:600 14px var(--sans);min-height:40px;border-radius:999px;border:2px solid #1f5fd1;background:#fff;color:#1f5fd1;padding:4px 14px;cursor:pointer}
+.qrow button.go{background:#1d2a3a;border-color:#1d2a3a;color:#fff}
+.cap{margin:14px 0 6px;min-height:3.2em;font-size:17px;background:var(--card);border-radius:12px;padding:8px 14px;border:2px solid var(--line)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.ctl button{display:inline-flex;align-items:center;gap:6px;font:600 15px var(--sans);min-height:44px;padding:6px 14px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+.ctl button svg{width:18px;height:18px;fill:currentColor}
+.ctl #play{background:var(--hi);color:#1d2a3a;border-color:#1d2a3a;min-width:110px}
+.ctl button:disabled{opacity:.4;cursor:not-allowed}
+.ctl .sp{flex:1}
+.ctl label{font-size:14px;color:var(--mute)}
+.ctl select{font:15px var(--sans);min-height:40px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);max-width:230px}
+#tstep{font:600 14px var(--sans);color:var(--mute)}
+#vmsg,.offnote{color:var(--mute);font-size:13px;margin:4px 0}
+footer{color:var(--mute);font-size:14px;padding:18px 0 30px}
+button:focus-visible,select:focus-visible{outline:3px solid #1f5fd1;outline-offset:2px}
+@media(max-width:820px){.board{grid-template-columns:minmax(0,1fr)}.fig{border-right:0;border-bottom:2px dashed #dfe4e8}.notes{max-height:300px}}
+/* 白板動畫 */
+svg .fx{transform-box:fill-box;transform-origin:center}
+svg [pathLength].a-draw{stroke-dasharray:1}
+.new .fx{animation-duration:var(--du,.55s);animation-fill-mode:both;animation-timing-function:ease-out;animation-delay:calc(var(--d,0s) * var(--k,1))}
+.new .a-pop{animation-name:fpop;animation-timing-function:cubic-bezier(.3,1.5,.5,1)}
+.new .a-fade{animation-name:fade}
+.new .a-draw{animation-name:fdraw;--du:.8s}
+.new .a-stamp{animation-name:fstamp;--du:.6s;animation-timing-function:cubic-bezier(.2,1.3,.5,1)}
+.new .a-blink{animation-name:fblink;--du:1.6s}
+.new .a-pulse{animation-name:fpulse;--du:1.3s}
+.new.ln{animation:wipe 1s linear both;animation-delay:calc(var(--dl,0s) * var(--k,1))}
+.new.ln.k,.new.ln.w,.new.ln.p,.new.ln.r{animation:pop .5s ease-out both;animation-delay:calc(var(--dl,0s) * var(--k,1))}
+.board.hold .new,.board.hold .new .fx{animation-play-state:paused}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes pop{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes fpop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes fdraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes fstamp{0%{opacity:0;transform:scale(2.3) rotate(-10deg)}70%{opacity:1;transform:scale(.92) rotate(2deg)}100%{opacity:1;transform:none}}
+@keyframes fblink{0%,50%,100%{opacity:1}25%,75%{opacity:.15}}
+@keyframes fpulse{0%,40%,80%{transform:none}20%,60%{transform:scale(1.22)}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.opts button.no{animation:shake .35s ease-in-out 1}
+/* 有趣動畫：拼塊剪開拼回、彈跳、閃光星星、剪刀、彩帶 */
+svg .spk{opacity:0}
+.new .a-split{animation-name:fsplit;animation-timing-function:ease-in-out}
+.new .a-bounce{animation-name:fbounce;--du:.9s}
+.new .a-spark{animation-name:fspark;--du:.95s}
+.new .a-slide{animation-name:fslide;animation-timing-function:ease-in-out}
+.new .a-wob{animation-name:fwob;--du:1.2s}
+.new .a-fall{animation-name:ffall;animation-timing-function:cubic-bezier(.3,.6,.6,1)}
+@keyframes fsplit{0%{opacity:0;transform:none}8%{opacity:1;transform:none}30%,70%{opacity:1;transform:translate(var(--tx),var(--ty)) rotate(var(--rot,0deg))}88%{transform:translate(calc(var(--tx) * -.08),calc(var(--ty) * -.08))}100%{opacity:1;transform:none}}
+@keyframes fbounce{0%{opacity:0;transform:translateY(-40px) scale(.6)}50%{opacity:1;transform:translateY(0) scale(1.12)}70%{transform:translateY(-10px) scale(.98)}85%{transform:translateY(0)}100%{opacity:1;transform:none}}
+@keyframes fspark{0%{opacity:0;transform:translate(0,0) scale(.2)}25%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.1) rotate(120deg)}}
+@keyframes fslide{0%{opacity:0;transform:none}10%{opacity:1;transform:none}90%{opacity:1;transform:translate(var(--tx),var(--ty))}100%{opacity:0;transform:translate(var(--tx),var(--ty))}}
+@keyframes fwob{0%{opacity:0;transform:scale(.3)}40%{opacity:1;transform:scale(1.12) rotate(-8deg)}60%{transform:rotate(6deg)}80%{transform:rotate(-3deg)}100%{opacity:1;transform:none}}
+@keyframes ffall{0%{opacity:0;transform:translate(0,-30px) rotate(0)}10%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(540deg)}}
+.stars{display:inline-flex;align-items:center;gap:6px;font:700 16px var(--sans);background:var(--card);border:2px solid #e0a800;border-radius:999px;padding:4px 14px;margin-left:10px;vertical-align:middle}
+.stars.bump{animation:sbump .6s cubic-bezier(.2,1.6,.5,1)}
+@keyframes sbump{0%{transform:scale(1)}40%{transform:scale(1.35) rotate(-6deg)}100%{transform:none}}
+.gain{display:inline-block;margin-left:8px;color:#b07d00;font-weight:700;animation:fbounce .9s both}
+.chips button .lv{font-size:12px;color:var(--mute);margin-right:4px}
+.chips button[aria-current=step] .lv{color:#5a4500}
+/* 籃球動畫：投籃拋物線、分隔線左右移、抵銷合併、長條長高 */
+.new .a-shoot{animation-name:fshoot;animation-timing-function:linear}
+.new .a-swing{animation-name:fswing;animation-timing-function:ease-in-out}
+.new .a-merge{animation-name:fmerge;animation-timing-function:ease-in}
+.new .a-grow{animation-name:fgrow;--du:.9s;transform-origin:50% 100%}
+@keyframes fshoot{0%{opacity:0;transform:none}4%{opacity:1;transform:none}12.5%{transform:translate(calc(var(--tx) * .125),calc(var(--ty) * .125 - var(--h) * .4375))}25%{transform:translate(calc(var(--tx) * .25),calc(var(--ty) * .25 - var(--h) * .75))}37.5%{transform:translate(calc(var(--tx) * .375),calc(var(--ty) * .375 - var(--h) * .9375))}50%{transform:translate(calc(var(--tx) * .5),calc(var(--ty) * .5 - var(--h)))}62.5%{transform:translate(calc(var(--tx) * .625),calc(var(--ty) * .625 - var(--h) * .9375))}75%{transform:translate(calc(var(--tx) * .75),calc(var(--ty) * .75 - var(--h) * .75))}87.5%{transform:translate(calc(var(--tx) * .875),calc(var(--ty) * .875 - var(--h) * .4375))}93%{opacity:1;transform:translate(var(--tx),var(--ty))}100%{opacity:0;transform:translate(var(--tx),calc(var(--ty) + 34px))}}
+@keyframes fswing{0%{transform:none}20%{transform:translateX(var(--a))}45%{transform:translateX(calc(var(--a) * -1))}70%{transform:translateX(calc(var(--a) * .5))}100%{transform:none}}
+@keyframes fmerge{0%{opacity:1;transform:none}70%{opacity:1;transform:translate(var(--tx),0) scale(.85)}100%{opacity:0;transform:translate(var(--tx),0) scale(.1)}}
+@keyframes fgrow{from{transform:scaleY(0)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<style id="kai-font">
+:root{--kai:"DFKai-SB","BiauKai","標楷體","TW-Kai","LXGW WenKai TC","Kaiti TC",serif}
+body,body :not(i):not(code):not(pre):not(kbd){font-family:var(--kai)!important}
+body i{font-family:"Times New Roman",var(--kai)!important}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>籃球得分題　<mark>白板家教</mark><span class="stars" id="stars" aria-live="polite">⭐ 0 / 11</span></h1>
+  <p class="sub">國一上數學 · 3-3 應用問題 · 投籃、數球、算分數，一關一關來；每個關鍵都會停下來問你，答對才往下講。</p>
+  <div class="prob" id="prob"><b>題目</b></div>
+  <nav class="chips" id="chips" aria-label="解題關卡"></nav>
+</div></header>
+<main class="wrap">
+  <div class="board" id="board">
+    <div class="fig"><div class="tag" id="ftag">白板</div><svg id="svg" viewBox="0 0 560 300" role="img" aria-label="籃球場白板動畫"></svg></div>
+    <div class="notes" id="notes" aria-live="off"></div>
+    <section class="quiz" id="quiz" hidden aria-live="polite"></section>
+  </div>
+  <div class="cap" id="cap" aria-live="polite">按「播放」開始。遇到問題時，選一個答案，答對了才會往下講。</div>
+  <div class="ctl">
+    <button id="restart" title="從頭開始" aria-label="從頭開始"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg></button>
+    <button id="prev"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM20 6v12L9.5 12z"/></svg>上一步</button>
+    <button id="play"><svg viewBox="0 0 24 24" id="pico"><path d="M8 5v14l11-7z"/></svg><span id="plab">播放</span></button>
+    <button id="next">下一步<svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM4 6v12l10.5-6z"/></svg></button>
+    <span id="tstep">第 1 步</span>
+    <span class="sp"></span>
+    <label for="voice">語音 <select id="voice"><option value="on">開</option><option value="off">關</option></select></label>
+    <label for="vname">聲音 <select id="vname"><option value="">自動（Google 國語（臺灣）優先）</option></select></label>
+    <label for="rate">速度 <select id="rate"><option value="0.88">慢</option><option value="0.97" selected>正常</option><option value="1.08">快</option></select></label>
+  </div>
+  <p id="vmsg"></p>
+</main>
+<footer class="wrap">鍵盤：空白鍵播放／暫停，← → 上一步／下一步。遇到「換你答」時，要先答對才能往下；答錯會給提示，也可以按「換個說法」再聽一次。語音使用瀏覽器內建的中文語音，預設挑「Google 國語（臺灣）」，沒有的話改挑台灣女聲（如 HsiaoChen）；沒有中文語音的裝置只會顯示字幕。</footer>
+
+<script src="data.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const T = window.TUTOR, ST = T.steps;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function M(s) {
+  return String(s).split(/(<\/?[a-z][^>]*>|&[a-z]+;)/).map(t => {
+    if (!t || t[0] === '<' || t[0] === '&') return t;
+    return t.replace(/-/g, '−').replace(/\*/g, '×').replace(/(?<![A-Za-z])([xy])(?![A-Za-z])/g, '<i>$1</i>');
+  }).join('');
+}
+$('prob').insertAdjacentHTML('beforeend', T.q);
+
+/* 狀態 */
+let S = 0, maxS = 0, playing = false, tok = 0, timer = 0, rate = 0.97;
+const solved = new Set(), tries = {};
+const K = () => 0.97 / rate;
+
+/* 語音：Google 國語（臺灣）優先，其次台灣女聲；離線時跳過網路語音，網路語音出錯就換內建語音 */
+const voiceSel = $('voice'), vnameSel = $('vname'), rateSel = $('rate');
+let zhVoice = null; const OFF_BAD = new Set();
+function rank(v) {
+  if (!/^zh|^cmn/i.test(v.lang)) return -1;
+  if (OFF_BAD.has(v.voiceURI) || (v.localService === false && navigator.onLine === false)) return -1;
+  let r = /zh[-_]TW|Hant[-_]TW/i.test(v.lang) ? 100 : /Hant|HK/i.test(v.lang) ? 20 : 10;
+  if (/Google/i.test(v.name) && (/zh[-_]TW|Hant[-_]TW/i.test(v.lang) || /臺灣|台灣|Taiwan/i.test(v.name))) r += 80;
+  else if (/HsiaoChen/i.test(v.name)) r += 60;
+  else if (/HsiaoYu/i.test(v.name)) r += 50;
+  else if (/Yating|Mei-?Jia|Hanhan|Female|女/i.test(v.name)) r += 40;
+  else if (/Google/i.test(v.name)) r += 30;
+  if (/Zhiwei|Yun ?Jhe|Male|男/i.test(v.name)) r -= 70;
+  if (/Natural|Online|Neural/i.test(v.name)) r += 5;
+  return r;
+}
+function pickVoice() {
+  if (!('speechSynthesis' in window)) { zhVoice = null; return; }
+  const vs = speechSynthesis.getVoices().filter(v => rank(v) >= 0).sort((a, b) => rank(b) - rank(a));
+  const keep = vnameSel.value;
+  vnameSel.innerHTML = '<option value="">自動（Google 國語（臺灣）優先）</option>' + vs.map(v => `<option value="${esc(v.voiceURI)}">${esc(v.name)}（${esc(v.lang)}）</option>`).join('');
+  if (keep && vs.some(v => v.voiceURI === keep)) vnameSel.value = keep;
+  zhVoice = vs.find(v => v.voiceURI === vnameSel.value) || vs[0] || null;
+  $('vmsg').textContent = voiceSel.value === 'on' && !zhVoice && speechSynthesis.getVoices().length ? '這台裝置找不到中文語音，會只顯示字幕。' : '';
+}
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.addEventListener?.('voiceschanged', pickVoice); addEventListener('online', pickVoice); addEventListener('offline', pickVoice); }
+else { voiceSel.value = 'off'; voiceSel.disabled = true; $('vmsg').textContent = '這個瀏覽器不支援語音朗讀，會只顯示字幕。'; }
+
+const cnt = t => [...t.replace(/\s/g, '')].length + (t.match(/[A-Za-z]/g) || []).length;
+const est = segs => (segs.reduce((a, x) => a + cnt(x.t) / (4.4 * x.r) + x.b / 1000, 0.3)) * K();
+function stopVoice() { tok++; clearTimeout(timer); try { speechSynthesis.cancel(); } catch (e) {} }
+/* 唸一段旁白（分段、段間停頓），唸完呼叫 done；沒有語音時依字數估時間 */
+function speak(v, done, my = ++tok) {
+  clearTimeout(timer); try { speechSynthesis.cancel(); } catch (e) {}
+  $('cap').textContent = v.say;
+  const segs = v.seg.filter(x => x.t);
+  const fin = () => { if (my === tok && done) done(); };
+  if (voiceSel.value !== 'on' || !zhVoice) { timer = setTimeout(fin, est(segs) * 1000); return; }
+  const one = i => {
+    if (my !== tok) return;
+    if (i >= segs.length) return fin();
+    const x = segs[i], u = new SpeechSynthesisUtterance(x.t), vo = zhVoice;
+    u.lang = vo.lang || 'zh-TW'; u.voice = vo; u.rate = Math.max(0.5, Math.min(2, rate * x.r)); u.pitch = x.p;
+    u.onend = () => { if (my !== tok) return; if (i + 1 >= segs.length) fin(); else timer = setTimeout(() => one(i + 1), x.b); };
+    u.onerror = e => {
+      if (my !== tok) return;
+      const er = e && e.error;
+      if (vo.localService === false && er !== 'interrupted' && er !== 'canceled') { OFF_BAD.add(vo.voiceURI); pickVoice(); if (zhVoice) return one(i); }
+      timer = setTimeout(fin, est(segs.slice(i)) * 1000);
+    };
+    try { speechSynthesis.speak(u); } catch (e) { fin(); }
+  };
+  one(0);
+}
+
+/* 白板：畫到第 S 步為止的筆畫與筆記，第 S 步的新筆畫有動畫 */
+const maxD = svg => Math.max(0, ...[...svg.matchAll(/--d:([\d.]+)s/g)].map(m => +m[1]));
+function hiddenIds(upto) { const h = new Set(); for (let i = 0; i <= upto; i++) ST[i].hide.forEach(x => h.add(x)); return h; }
+function lineEl(it) {
+  const d = document.createElement('div');
+  d.className = 'ln ' + it.t;
+  if (it.t === 'r') d.innerHTML = '<b>重點回顧</b><ul>' + it.h.map(x => '<li>' + M(x) + '</li>').join('') + '</ul>';
+  else if (it.t === 'p') d.innerHTML = '<span>' + M(it.h) + '</span>';
+  else d.innerHTML = '<span>' + M(it.h) + '</span>' + (it.n ? '<span class="n">' + M(it.n) + '</span>' : '');
+  return d;
+}
+function render(anim) {
+  const st = ST[S], sc = st.scene, hid = hiddenIds(S);
+  let svg = '';
+  const notes = $('notes'); notes.textContent = '';
+  let k = 0, last = null;
+  for (let i = 0; i <= S; i++) {
+    const s = ST[i]; if (s.scene !== sc) continue;
+    const isNew = anim && i === S;
+    const groups = [...s.draw, ...(s.quiz && (i < S || solved.has(i)) ? s.quiz.okdraw : [])];
+    for (const g of groups) if (!hid.has(g.id)) svg += `<g class="${isNew && s.draw.includes(g) ? 'new' : ''}">${g.svg}</g>`;
+    const lines = [...s.write, ...(s.quiz && (i < S || solved.has(i)) ? s.quiz.okwrite : [])];
+    for (const it of lines) {
+      const d = lineEl(it);
+      if (isNew && s.write.includes(it)) { d.classList.add('new'); d.style.setProperty('--dl', (0.6 + k++ * 1.6) + 's'); }
+      notes.appendChild(d); if (it.t === 'm' || it.t === 'a') last = d;
+    }
+  }
+  $('svg').innerHTML = svg;
+  $('ftag').textContent = sc === 'lei' ? '類題白板（換你試試）' : '白板';
+  if (last) last.classList.add('cur');
+  $('board').style.setProperty('--k', K().toFixed(3));
+  requestAnimationFrame(() => { notes.scrollTop = notes.scrollHeight; });
+  $('cap').textContent = st.say;
+  $('tstep').textContent = '第 ' + (S + 1) + ' / ' + ST.length + ' 步';
+  renderQuiz(); chips(); ctlState();
+}
+
+/* 關卡 */
+function renderQuiz() {
+  const q = ST[S].quiz, box = $('quiz');
+  if (!q) { box.hidden = true; box.textContent = ''; return; }
+  box.hidden = false;
+  const ok = solved.has(S);
+  box.innerHTML = `<h3>${M(q.ask)}</h3><div class="opts" role="group" aria-label="選項">` + q.opts.map((o, j) =>
+    `<button data-j="${j}" class="${ok && o.ok ? 'ok' : (tries[S] || []).includes(j) ? 'no' : ''}" ${ok || (tries[S] || []).includes(j) ? 'disabled' : ''}>${M(o.h)}</button>`).join('') +
+    '</div><div id="fbx"></div><div class="qrow" id="qrow"></div>';
+  box.querySelectorAll('.opts button').forEach(b => b.onclick = () => answer(+b.dataset.j));
+  if (ok) feedback('ok', q.ok.say); else qrow();
+}
+function feedback(kind, txt) { $('fbx').innerHTML = `<p class="fb ${kind}">${M(esc(txt))}</p>`; qrow(); }
+function qrow() {
+  const q = ST[S].quiz, r = $('qrow'); if (!r) return;
+  const ok = solved.has(S), n = (tries[S] || []).length;
+  r.innerHTML = (ok ? '<button class="go" id="qgo">答對了，繼續 ▶</button>' : '') +
+    (!ok && n ? '<button id="qagain">還是不懂？換個說法</button>' : '') +
+    (!ok ? '<button id="qre">再聽一次題目</button>' : '');
+  if ($('qgo')) $('qgo').onclick = () => { setPlay(true, true); };
+  if ($('qagain')) $('qagain').onclick = () => { feedback('again', q.again.say); speak(q.again); };
+  if ($('qre')) $('qre').onclick = () => speak(ST[S]);
+}
+function answer(j) {
+  const q = ST[S].quiz, o = q.opts[j];
+  if (solved.has(S)) return;
+  if (o.ok) {
+    solved.add(S); save();
+    const s0 = S;
+    if (!playing) { playing = true; $('plab').textContent = '暫停'; $('pico').innerHTML = '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>'; }
+    render(false);
+    markNew(q);
+    feedback('ok', q.ok.say); stars(true);
+    $('fbx').querySelector('.fb').insertAdjacentHTML('afterbegin', '<span class="gain">⭐ +1</span> ');
+    speak(q.ok, () => { if (S === s0 && playing) timer = setTimeout(() => { if (S === s0 && playing) next(true); }, 700); });
+  } else {
+    (tries[S] = tries[S] || []).push(j);
+    const b = $('quiz').querySelector(`[data-j="${j}"]`); b.classList.add('no'); b.disabled = true;
+    feedback('hint', o.hint.say + ((tries[S].length >= 2) ? '　' + q.again.say : ''));
+    const v = tries[S].length >= 2 ? { say: o.hint.say + '　' + q.again.say, seg: [...o.hint.seg, ...q.again.seg] } : o.hint;
+    speak(v, () => { $('cap').textContent = '再選一次看看！'; });
+  }
+}
+/* 答對時，讓 okdraw／okwrite 以動畫出現 */
+function markNew(q) {
+  const svg = $('svg'), n = q.okdraw.length;
+  if (n) { const gs = [...svg.children].filter(g => !g.classList.contains('new')); gs.slice(-n).forEach(g => g.classList.add('new')); }
+  const m = q.okwrite.length;
+  if (m) { const ls = [...$('notes').children].slice(-m); ls.forEach((d, i) => { d.classList.add('new'); d.style.setProperty('--dl', (0.3 + i * 1.2) + 's'); }); }
+  $('board').classList.remove('hold');
+}
+
+/* 播放流程：一步唸完＋動畫畫完，停一下就自動下一步；關卡要答對才往下 */
+function runStep() {
+  const st = ST[S], my = ++tok, t0 = performance.now();
+  const animEnd = (Math.max(0, ...st.draw.map(g => maxD(g.svg))) + 1.0 + Math.max(0, st.write.length - 1) * 1.6) * K() * 1000;
+  speak(st, () => {
+    if (!playing) return;
+    if (st.quiz && !solved.has(S)) { $('cap').textContent = st.quiz ? '選一個答案吧！答對了我們再往下講。' : ''; return; }
+    const wait = Math.max(0, animEnd - (performance.now() - t0)) + (st.after ?? 450);
+    timer = setTimeout(() => { if (my === tok && playing) next(true); }, wait);
+  }, my);
+}
+function go(s, anim = true) {
+  stopVoice();
+  S = Math.max(0, Math.min(ST.length - 1, s)); maxS = Math.max(maxS, S);
+  render(anim);
+  if (playing) runStep();
+  save();
+}
+function next(auto) {
+  if (ST[S].quiz && !solved.has(S)) { $('cap').textContent = '先回答上面的問題喔！答對才會往下講。'; return; }
+  if (S < ST.length - 1) go(S + 1);
+  else { setPlay(false); $('cap').textContent = '全部講完了！可以按「從頭開始」再看一次，或點上面的階段複習。'; }
+}
+function setPlay(on, cont) {
+  playing = on;
+  $('board').classList.toggle('hold', !on);
+  $('plab').textContent = on ? '暫停' : '播放';
+  $('pico').innerHTML = on ? '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>' : '<path d="M8 5v14l11-7z"/>';
+  if (!on) { stopVoice(); return; }
+  if (cont) { next(true); return; }
+  if (ST[S].quiz && solved.has(S)) { next(true); return; }
+  render(true); runStep();
+}
+function ctlState() {
+  const lock = ST[S].quiz && !solved.has(S);
+  $('next').disabled = S >= ST.length - 1 || !!lock;
+  $('next').title = lock ? '先回答問題才能往下' : '下一步';
+  $('prev').disabled = S === 0;
+}
+function stars(bump) {
+  const n = ST.filter(s => s.quiz).length, el = $('stars');
+  el.textContent = '⭐ ' + solved.size + ' / ' + n;
+  if (bump) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+}
+function chips() {
+  const cur = ST[S].stage; stars(false);
+  $('chips').innerHTML = T.stages.map(sg => {
+    const first = ST.findIndex(s => s.stage === sg), lastI = ST.length - 1 - [...ST].reverse().findIndex(s => s.stage === sg);
+    const done = maxS > lastI || (maxS === lastI && (!ST[lastI].quiz || solved.has(lastI)));
+    return `<button data-i="${first}" ${sg === cur ? 'aria-current="step"' : ''} class="${done && sg !== cur ? 'done' : ''}" ${first > maxS ? 'disabled' : ''}><span class="lv">第 ${T.stages.indexOf(sg) + 1} 關</span>${esc(sg)}</button>`;
+  }).join('');
+  $('chips').querySelectorAll('button').forEach(b => b.onclick = () => go(+b.dataset.i));
+}
+
+$('play').onclick = () => setPlay(!playing);
+$('next').onclick = () => next(false);
+$('prev').onclick = () => { if (S > 0) go(S - 1); };
+$('restart').onclick = () => { go(0); };
+vnameSel.onchange = () => { pickVoice(); if (playing) runStep(); };
+voiceSel.onchange = () => { pickVoice(); if (voiceSel.value === 'off') stopVoice(); if (playing) runStep(); };
+rateSel.onchange = () => { rate = +rateSel.value; $('board').style.setProperty('--k', K().toFixed(3)); if (playing) runStep(); };
+document.addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('button,select,input,textarea')) return;
+  if (e.key === ' ') { e.preventDefault(); setPlay(!playing); }
+  else if (e.key === 'ArrowRight') next(false);
+  else if (e.key === 'ArrowLeft' && S > 0) go(S - 1);
+});
+addEventListener('claude:export', e => e.detail?.setRows?.('#notes', ST.map((s, i) => ({ 步驟: i + 1, 階段: s.stage, 旁白: s.say, 問題: s.quiz ? s.quiz.ask.replace(/<[^>]+>/g, ' ') : '', 答案: s.quiz ? s.quiz.opts.filter(o => o.ok).map(o => o.h.replace(/<[^>]+>/g, ' ')).join('') : '' }))));
+
+function save() { window.claude?.hot?.snapshot?.(() => ({ s: S, m: maxS, ok: [...solved] })); }
+/* 書籤：#s1～#s8 直接跳到第幾關 */
+function fromHash() { const m = location.hash.match(/^#s(\d+)$/); if (!m) return null; const sg = T.stages[+m[1] - 1]; return sg ? ST.findIndex(s => s.stage === sg) : null; }
+addEventListener('hashchange', () => { const i = fromHash(); if (i !== null && i !== S) { setPlay(false); maxS = Math.max(maxS, i); go(i); } });
+function start(d) {
+  if (d && Array.isArray(d.ok)) d.ok.forEach(i => solved.add(i));
+  if (d && Number.isInteger(d.m)) maxS = d.m;
+  const h = fromHash();
+  if (h !== null) maxS = Math.max(maxS, h);
+  go(h ?? (d && Number.isInteger(d.s) ? d.s : 0), false);
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
