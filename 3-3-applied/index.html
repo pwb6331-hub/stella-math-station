@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3-3應用問題白板講解</title>
-<meta name="claude:search" content="國一上數學 3-3 應用問題的白板教學影片：一元一次方程式解應用問題的五個步驟（假設未知數、列方程式、解方程式、檢查是否合理、寫答案）與無解的檢驗，以及課本範例 1～13：連續整數、繩子對摺垂入井中、原子筆與鉛筆、成本定價打折、父子年齡、相反數、籃球社人數（無解）、梨子買賣、通話費率方案、二位數對調、食鹽水濃度、上下山路長、uPad 電量與時間。像老師在白板上逐行手寫解題，搭配情境圖解動畫、字幕與台灣女聲語音旁白，每題示範檢查答案合不合理。可播放、暫停、上一步、下一步、切換題目。">
+<meta name="claude:search" content="國一上數學 3-3 應用問題的白板教學影片：一元一次方程式解應用問題的五個步驟（假設未知數、列方程式、解方程式、檢查是否合理、寫答案）與無解的檢驗，以及課本範例 1～13：連續整數、繩子對摺垂入井中、原子筆與鉛筆、成本定價打折、父子年齡、相反數、籃球社人數（無解）、梨子買賣、通話費率方案、二位數對調、食鹽水濃度、上下山路長、uPad 電量與時間。像老師在白板上逐行手寫解題，搭配情境圖解動畫、字幕與 K5 台灣女聲旁白，每題示範檢查答案合不合理。可播放、暫停、上一步、下一步、切換題目。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
@@ -71,7 +71,7 @@ i{font-style:italic;font-family:"Times New Roman",var(--hand);font-size:1.06em;p
 .bar .f{position:absolute;inset:0 auto 0 0;background:var(--hi);border-radius:7px;width:0}
 .bar .t{position:absolute;top:2px;bottom:2px;width:2px;background:rgba(255,255,255,.35)}
 .time{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-top:4px}
-#vmsg{color:var(--mute);font-size:14px;margin:6px 0 0}
+.k5tag{font-weight:700;align-self:center;white-space:nowrap}#vmsg{color:var(--mute);font-size:14px;margin:6px 0 0}
 h2{font:700 clamp(24px,3vw,32px)/1.1 var(--hand);margin:0 0 14px}
 .sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .sum section{background:var(--wall2);border-radius:12px;padding:14px 16px}
@@ -308,20 +308,21 @@ body i{font-family:"Times New Roman",var(--kai)!important}
     <button id="next" aria-label="下一步" title="下一步">下一步<svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM4 6v12l10.5-6z"/></svg></button>
     <span class="sp"></span>
     <label for="voice">語音旁白 <select id="voice"><option value="on">開</option><option value="off">關</option></select></label>
-    <label for="vname">聲音 <select id="vname"><option value="">自動（Google 國語（臺灣）優先）</option></select></label>
+    <span class="k5tag">聲音：K5 女聲</span>
     <label for="rate">速度 <select id="rate"><option value="0.88">慢</option><option value="0.97" selected>正常（−3%）</option><option value="1.08">快</option></select></label>
   </div>
-  <p id="vmsg"></p>
+  <p id="vmsg" role="status"></p>
 </div></main>
 
 <section class="band" style="background:var(--wall2)"><div class="wrap">
   <h2>各題答案與常錯提醒</h2>
   <div class="sum" id="sum"></div>
 </div></section>
-<footer class="band"><div class="wrap">鍵盤：空白鍵播放／暫停，← → 上一步／下一步。旁白以台灣年輕女聲風格撰寫，字幕顯示標準數學寫法，語音唸讀另用口語唸法。語音使用瀏覽器內建的中文語音，預設挑「Google 國語（臺灣）」，沒有的話改挑台灣女聲（如 HsiaoChen），可在「聲音」切換。語音依講稿分段唸，加上句間停頓、常錯提醒放慢、提問語調上揚；沒有中文語音的裝置會只顯示字幕。</div></footer>
+<footer class="band"><div class="wrap">鍵盤：空白鍵播放／暫停，← → 上一步／下一步。旁白以台灣年輕女聲風格撰寫，字幕顯示標準數學寫法，語音唸讀另用口語唸法。旁白是預先錄好的 K5 台灣女聲，每一步播放對應的音檔，任何瀏覽器聽到的都是同一個聲音。速度選「正常」是原聲；選「慢」或「快」由瀏覽器調整播放速度。</div></footer>
 
 <script src="lessons.js"></script>
 <script src="narration.js"></script>
+<script src="k5.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -662,8 +663,49 @@ function item0(it) {
 }
 
 /* 時長 */
+/* ===== K5 女聲旁白：每一段都是預先錄好的音檔（不用瀏覽器內建語音）=====
+   window.K5 = {p:[聲音包], m:{編號:[秒數, 第幾包, 起點, 長度]}}；編號由唸讀文字算出，文字和聲音一定對得上。
+   線上版讀 audio/ 裡的聲音包（每包是幾段 MP3 接在一起，依起點和長度切出一段）；離線版的音檔放在 window.K5B64 裡。 */
+const K5P = (() => {
+  const A = new Audio(); A.preload = 'auto';
+  const url = new Map(); let seq = 0;
+  const id = segs => { const s = segs.map(x => x.t).join('|'); let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36); };
+  const D = window.K5 || { p: [], m: {} }, one = segs => D.m[id(segs)];
+  const len = segs => (one(segs) || [0])[0];
+  const b64 = window.K5B64, packs = new Map();
+  const SIL = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+  const put = (k, part, type) => { const o = URL.createObjectURL(new Blob([part], { type })); url.set(k, o); return o; };
+  const pack = i => { if (!packs.has(i)) packs.set(i, fetch('audio/' + D.p[i] + '.mp3').then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.arrayBuffer(); }).catch(e => { packs.delete(i); throw e; })); return packs.get(i); };
+  /* 有現成的就直接給網址，還沒抓到就給 Promise */
+  function src(segs) {
+    const k = id(segs); if (url.has(k)) return url.get(k);
+    if (b64) { const s = atob(b64[k]), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return put(k, u, 'audio/webm'); }
+    const m = D.m[k]; return pack(m[1]).then(buf => url.get(k) || put(k, buf.slice(m[2], m[2] + m[3]), 'audio/mpeg'));
+  }
+  /* 先把等一下要用的聲音抓好，換步時不會卡 */
+  function warm(segs) { if (b64 || !one(segs)) return; const r = src(segs); if (r.then) r.catch(() => {}); }
+  function stop() { seq++; A.onended = A.onerror = null; try { A.pause(); } catch (e) {} }
+  function play(segs, speed, end, fail) {
+    stop(); const my = seq;
+    const bad = why => { if (my === seq) { seq++; A.onended = A.onerror = null; fail(why); } };
+    const start = u => {
+      if (my !== seq) return;
+      A.onended = () => { if (my === seq) { seq++; end(); } };
+      A.onerror = () => bad('load');
+      A.src = u; A.defaultPlaybackRate = A.playbackRate = speed;
+      try { const p = A.play(); if (p && p.catch) p.catch(e => { if (e && e.name !== 'AbortError') bad(e.name); }); } catch (e) { bad('play'); }
+    };
+    let r; try { r = src(segs); } catch (e) { return bad('load'); }
+    if (!r.then) return start(r);
+    /* 聲音還在下載：先在這次點按裡啟用播放器（手機需要），抓好再播 */
+    if (!A.dataset.on) { A.dataset.on = 1; A.src = SIL; try { A.play().catch(() => {}); } catch (e) {} }
+    r.then(start, () => bad('load'));
+  }
+  return { len, play, stop, warm };
+})();
+const K5MSG = w => w === 'NotAllowedError' ? '瀏覽器先擋住了聲音，請再按一次「播放」。' : '這一段旁白載入失敗，先看字幕；請檢查網路後再按一次「播放」。';
 let rate = 0.97;
-/* 依唸讀稿每秒 4.4 字估算（語速 −3% 為基準）；有 SSML 分段時，加上各段語速、段間與步間停頓 */
+/* 每步長度＝K5 音檔實際秒數＋步間停頓 */
 const cnt = t => [...t.replace(/\s/g, '')].length + (t.match(/[A-Za-z]/g) || []).length;
 const words = st => cnt(st.tts || st.say);
 const segOf = st => { const g = window.SEG && window.SEG[st._id]; return g && g[st._i]; };
@@ -671,7 +713,7 @@ const base = st => {
   if (st.d) return st.d;
   const g = segOf(st);
   if (!g) return Math.max(words(st) / 4.4 + 1.0, st.add.length * 0.7 + 1.5) + 1.0;
-  const talk = g.seg.reduce((a, x) => a + cnt(x.t) / (4.4 * x.r) + x.b / 1000, 0.5);
+  const talk = K5P.len(g.seg.filter(x => x.t)) || g.seg.reduce((a, x) => a + cnt(x.t) / 3.8 + x.b / 1000, 0.5);
   return Math.max(talk, st.add.length * 0.7 + 1.5) + Math.max(g.after, 300) / 1000;
 };
 const dur = st => base(st) * 0.97 / rate;
@@ -682,58 +724,20 @@ const fmt = t => Math.floor(t / 60) + ':' + String(Math.round(t % 60)).padStart(
 /* 狀態 */
 let P = 0, S = 0, el = 0, playing = false, speaking = false, spokeEnd = 0, tok = 0, done = false;
 const voiceSel = $('voice'), rateSel = $('rate');
-let zhVoice = null;
-/* 聲音排序：Google 國語（臺灣）最優先，其次台灣 zh-TW 女聲（HsiaoChen → HsiaoYu → 其他女聲），男聲往後 */
-function rank(v) {
-  if (!/^zh|^cmn/i.test(v.lang)) return -1;
-  let r = /zh[-_]TW|Hant[-_]TW/i.test(v.lang) ? 100 : /Hant|HK/i.test(v.lang) ? 20 : 10;
-  if (/Google/i.test(v.name) && (/zh[-_]TW|Hant[-_]TW/i.test(v.lang) || /臺灣|台灣|Taiwan/i.test(v.name))) r += 80;
-  else if (/HsiaoChen/i.test(v.name)) r += 60;
-  else if (/HsiaoYu/i.test(v.name)) r += 50;
-  else if (/Yating|Mei-?Jia|Hanhan|Female|女/i.test(v.name)) r += 40;
-  else if (/Google/i.test(v.name)) r += 30;
-  if (/Zhiwei|Yun ?Jhe|Male|男/i.test(v.name)) r -= 70;
-  if (/Natural|Online|Neural/i.test(v.name)) r += 5;
-  if (v.localService === false && navigator.onLine === false) r -= 120; /* 離線時，需要網路的語音（如 Google）往後排 */
-  return r;
-}
-const vnameSel = $('vname');
-function pickVoice() {
-  if (!('speechSynthesis' in window)) { zhVoice = null; return; }
-  const vs = speechSynthesis.getVoices().filter(v => rank(v) >= 0).sort((a, b) => rank(b) - rank(a));
-  const keep = vnameSel.value;
-  vnameSel.innerHTML = '<option value="">自動（Google 國語（臺灣）優先）</option>' + vs.map(v => `<option value="${esc(v.voiceURI)}">${esc(v.name)}（${esc(v.lang)}）</option>`).join('');
-  if (keep && vs.some(v => v.voiceURI === keep)) vnameSel.value = keep;
-  zhVoice = vs.find(v => v.voiceURI === vnameSel.value) || vs[0] || null;
-  $('vmsg').textContent = voiceSel.value === 'on' && !zhVoice && vs.length ? '這台裝置找不到中文語音，會只顯示字幕。' : '';
-}
-if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.addEventListener?.('voiceschanged', pickVoice); addEventListener('online', pickVoice); addEventListener('offline', pickVoice); }
-else { voiceSel.value = 'off'; voiceSel.disabled = true; $('vmsg').textContent = '這個瀏覽器不支援語音朗讀，會只顯示字幕。'; }
-
-/* 語音：依 SSML 分段一段一段唸（段後停頓用計時器、常錯句放慢、提問句音調略高），唸完再加步間停頓 */
-let segTimer = 0, holdAfter = 0.6;
-function stopVoice() { tok++; speaking = false; clearTimeout(segTimer); try { speechSynthesis.cancel(); } catch (e) {} }
-const clean = t => t.replace(/([？！。，、；])(——|……)/g, '$1').replace(/——|……/g, '，');
+/* 旁白：播放這一步的 K5 音檔，播完再加步間停頓 */
+let holdAfter = 0.6;
+const segT = g => g.seg.filter(x => x.t);
+function stopVoice() { tok++; speaking = false; K5P.stop(); }
+function warmStep(p, s) { const l = L[p]; if (!l) return; const st = l.steps[s]; if (!st) return warmStep(p + 1, 0); const g = segOf(st); if (g) K5P.warm(segT(g)); }
 function speakStep() {
-  stopVoice();
+  stopVoice(); $('vmsg').textContent = '';
   const st = L[P].steps[S], g = segOf(st);
   holdAfter = g ? g.after / 1000 : 0.6;
-  if (voiceSel.value !== 'on' || !('speechSynthesis' in window) || !zhVoice) return;
-  const segs = g ? g.seg.filter(x => x.t) : [{ t: clean(st.tts || st.say), r: 1, p: 1, b: 0 }];
-  const my = tok;
-  const fin = () => { if (my === tok) { speaking = false; spokeEnd = el; } };
-  const one = i => {
-    if (my !== tok) return;
-    if (i >= segs.length) return fin();
-    const x = segs[i], u = new SpeechSynthesisUtterance(x.t);
-    u.lang = zhVoice.lang || 'zh-TW'; u.voice = zhVoice;
-    u.rate = Math.max(0.5, Math.min(2, rate * x.r)); u.pitch = x.p;
-    u.onend = () => { if (my !== tok) return; if (i + 1 >= segs.length) fin(); else segTimer = setTimeout(() => one(i + 1), x.b); };
-    u.onerror = () => fin();
-    try { speechSynthesis.speak(u); } catch (e) { fin(); }
-  };
+  if (voiceSel.value !== 'on' || !g || !K5P.len(segT(g))) return;
+  const my = tok, fin = () => { if (my === tok) { speaking = false; spokeEnd = el; } };
   speaking = true;
-  one(0);
+  K5P.play(segT(g), rate / 0.97, fin, w => { if (my === tok) { speaking = false; $('vmsg').textContent = K5MSG(w); } });
+  warmStep(P, S + 1);
 }
 
 let rtok = 0;
@@ -802,7 +806,7 @@ function selectP(p, keepStep) {
   P = Math.max(0, Math.min(L.length - 1, p));
   document.querySelectorAll('#tabs button').forEach((b, i) => b.setAttribute('aria-selected', i === P));
   try { if (location.hash !== '#' + L[P].id) history.replaceState(null, '', '#' + L[P].id); } catch (e) {}
-  go(keepStep ?? 0, false);
+  go(keepStep ?? 0, false); warmStep(P, S);
 }
 
 let last = performance.now();
@@ -830,8 +834,7 @@ $('play').onclick = () => setPlay(!playing);
 $('prev').onclick = () => { if (S > 0) go(S - 1); else if (P > 0) { selectP(P - 1, L[P - 1].steps.length - 1); } };
 $('next').onclick = () => { if (S < L[P].steps.length - 1) go(S + 1); else if (P < L.length - 1) { const pl = playing; selectP(P + 1); if (pl) setPlay(true); } };
 $('restart').onclick = () => { go(0); };
-vnameSel.onchange = () => { pickVoice(); if (playing) speakStep(); };
-voiceSel.onchange = () => { pickVoice(); if (voiceSel.value === 'off') stopVoice(); else if (playing) speakStep(); };
+voiceSel.onchange = () => { if (voiceSel.value === 'off') stopVoice(); else if (playing) speakStep(); };
 rateSel.onchange = () => { rate = +rateSel.value; document.querySelectorAll('#tabs small').forEach((s, i) => s.textContent = '約 ' + fmt(total(L[i]))); drawTicks(); progress(); if (playing) speakStep(); };
 function seek(e) {
   const r = $('bar').getBoundingClientRect(), f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
